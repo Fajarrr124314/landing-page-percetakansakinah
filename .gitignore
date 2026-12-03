@@ -1,0 +1,9 @@
+# Data & file dinamis yang diubah langsung di server produksi
+data/catalog.json
+data/auth.php
+data/ratelimit.php
+assets/images/uploads/
+
+# File sistem / editor
+.DS_Store
+Thumbs.db
