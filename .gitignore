@@ -1,5 +1,6 @@
 # Data & file dinamis yang diubah langsung di server produksi
 data/catalog.json
+data/site.json
 data/auth.php
 data/ratelimit.php
 assets/images/uploads/

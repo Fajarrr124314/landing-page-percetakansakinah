@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Percetakan Sakinah — Katalog Harga &amp; Company Profile Resmi | CV. Sakinah Asiah Cemerlang</title>
-    <meta name="description" content="Percetakan Sakinah (CV. Sakinah Asiah Cemerlang) Karawang. Layanan Digital Printing, Offset, Sablon DTF, Stiker A3+, Spanduk Flexi, Buku Yasin, Kartu Nama, Nota, Stempel &amp; Reklame.">
-    <link rel="icon" type="image/png" href="assets/images/logo-sakinah-mark.png">
+    <meta name="description" id="metaDescTag" content="Percetakan Sakinah (CV. Sakinah Asiah Cemerlang) Karawang. Layanan Digital Printing, Offset, Sablon DTF, Stiker A3+, Spanduk Flexi, Buku Yasin, Kartu Nama, Nota, Stempel &amp; Reklame.">
+    <link rel="icon" id="siteFavicon" type="image/png" href="assets/images/logo-sakinah-mark.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -33,20 +33,20 @@
         <nav class="nav-pill" aria-label="Navigasi Utama">
             <a href="#top" class="brand-lockup">
                 <span class="brand-badge">
-                    <img src="assets/images/logo-sakinah-mark.png" alt="Logo Percetakan Sakinah">
+                    <img id="siteHeaderLogo" src="assets/images/logo-sakinah-mark.png" alt="Logo Percetakan Sakinah">
                 </span>
                 <span class="brand-copy">
-                    <strong>Percetakan Sakinah</strong>
-                    <small>CV. Sakinah Asiah Cemerlang</small>
+                    <strong id="siteBrandName">Percetakan Sakinah</strong>
+                    <small id="siteBrandTagline">CV. Sakinah Asiah Cemerlang</small>
                 </span>
             </a>
 
             <div class="nav-links" id="navLinks">
-                <a href="#keunggulan">Keunggulan</a>
-                <a href="#katalog">Katalog Harga</a>
-                <a href="#cara-order">Cara Order</a>
-                <a href="#legalitas">Legalitas</a>
-                <a href="#kontak">Kontak</a>
+                <a href="#keunggulan" id="navLinkKeunggulan">Keunggulan</a>
+                <a href="#katalog" id="navLinkKatalog">Katalog Harga</a>
+                <a href="#cara-order" id="navLinkCaraOrder">Cara Order</a>
+                <a href="#legalitas" id="navLinkLegalitas">Legalitas</a>
+                <a href="#kontak" id="navLinkKontak">Kontak</a>
             </div>
 
             <div class="nav-actions">
@@ -72,11 +72,12 @@
                     <span id="themeToggleText">Gelap</span>
                 </button>
 
-                <a href="https://wa.me/62895626621300?text=Halo%20Percetakan%20Sakinah%2C%20saya%20ingin%20konsultasi%20dan%20order%20cetakan."
+                <a id="siteNavCtaBtn"
+                   href="https://wa.me/62895626621300?text=Halo%20Percetakan%20Sakinah%2C%20saya%20ingin%20konsultasi%20dan%20order%20cetakan."
                    target="_blank"
                    rel="noopener noreferrer"
                    class="btn-pro-cta">
-                    <span>Order WA</span>
+                    <span id="siteNavCtaText">Order WA</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12 5 19 12 12 19"></polyline>
@@ -95,54 +96,59 @@
 
         <!-- Mobile Slide Drawer -->
         <div class="mobile-nav-drawer" id="mobileNavDrawer">
-            <a href="#keunggulan">Keunggulan</a>
-            <a href="#katalog">Katalog Harga</a>
-            <a href="#cara-order">Cara Order</a>
-            <a href="#legalitas">Legalitas</a>
-            <a href="#kontak">Kontak</a>
+            <a href="#keunggulan" id="mobLinkKeunggulan">Keunggulan</a>
+            <a href="#katalog" id="mobLinkKatalog">Katalog Harga</a>
+            <a href="#cara-order" id="mobLinkCaraOrder">Cara Order</a>
+            <a href="#legalitas" id="mobLinkLegalitas">Legalitas</a>
+            <a href="#kontak" id="mobLinkKontak">Kontak</a>
         </div>
     </header>
 
     <main id="top">
         <!-- HERO KEYNOTE SECTION -->
         <section class="hero-section container">
+            <div class="admin-section-toolbar">
+                <button type="button" class="admin-section-edit-pill hidden" data-open-site-tab="hero">&#9998; Edit Teks Hero</button>
+            </div>
             <div class="hero-eyebrow reveal">
                 <span class="cmyk-dots" aria-hidden="true">
                     <i></i><i></i><i></i><i></i>
                 </span>
-                <span>CV. SAKINAH ASIAH CEMERLANG &middot; KARAWANG</span>
+                <span id="siteHeroEyebrow">CV. SAKINAH ASIAH CEMERLANG &middot; KARAWANG</span>
             </div>
 
             <h1 class="hero-title reveal">
-                Cetak Presisi.<br>
-                <span class="titanium-gradient">Warna Tanpa Kompromi.</span>
+                <span id="siteHeroTitle1">Cetak Presisi.</span><br>
+                <span id="siteHeroTitleGrad" class="titanium-gradient">Warna Tanpa Kompromi.</span>
             </h1>
 
-            <p class="hero-subtitle reveal">
-                Solusi terpadu <strong>Digital Printing, Offset Printing &amp; Screen Printing</strong> untuk bisnis, instansi, dan acara Anda. Belum punya desain? Tim desainer kami siap wujudkan dengan proses cepat, rapi, dan harga transparan.
+            <p id="siteHeroSubtitle" class="hero-subtitle reveal">
+                Solusi terpadu Digital Printing, Offset Printing &amp; Screen Printing untuk bisnis, instansi, dan acara Anda. Belum punya desain? Tim desainer kami siap wujudkan dengan proses cepat, rapi, dan harga transparan.
             </p>
 
             <div class="hero-cta-row reveal">
                 <a href="#katalog" class="btn-pro-primary">
-                    <span>Lihat Katalog &amp; Harga Resmi</span>
+                    <span id="siteHeroCta1">Lihat Katalog &amp; Harga Resmi</span>
                 </a>
-                <a href="https://wa.me/62895626621300?text=Halo%20Percetakan%20Sakinah%2C%20saya%20ingin%20tanya%20penawaran%20cetak."
+                <a id="siteHeroCta2Btn"
+                   href="https://wa.me/62895626621300?text=Halo%20Percetakan%20Sakinah%2C%20saya%20ingin%20tanya%20penawaran%20cetak."
                    target="_blank"
                    rel="noopener noreferrer"
                    class="btn-pro-glass">
-                    <span>WhatsApp 0895-6266-21300</span>
+                    <span id="siteHeroCta2Text">WhatsApp 0895-6266-21300</span>
                 </a>
             </div>
 
             <!-- Hero Titanium Stage -->
             <div class="hero-stage reveal">
                 <div class="hero-stage-frame">
-                    <img src="assets/images/hero-pro.jpg"
+                    <img id="siteHeroImg"
+                         src="assets/images/hero-pro.jpg"
                          alt="Mesin Cetak Digital Printing Presisi CMYK Percetakan Sakinah"
                          class="hero-stage-img">
                     <div class="hero-stage-vignette"></div>
 
-                    <div class="hero-telemetry-grid">
+                    <div id="siteHeroTelemetryGrid" class="hero-telemetry-grid">
                         <div class="telemetry-chip">
                             <span class="chip-label">Kecepatan Layanan</span>
                             <strong class="chip-value">Bisa Ditunggu &middot; 1 Hari Jadi</strong>
@@ -163,20 +169,23 @@
         <!-- BENTO ARCHITECTURE: KEUNGGULAN & KAPABILITAS -->
         <section id="keunggulan" class="section-block container">
             <div class="section-head reveal">
-                <span class="section-kicker">COMPANY CAPABILITY</span>
-                <h2>Dirancang untuk skala UMKM hingga korporasi.</h2>
-                <p>Menggabungkan SDM berpengalaman dan armada mesin cetak modern untuk menjaga ketajaman warna, ketepatan waktu, dan harga yang efisien.</p>
+                <div class="section-kicker-row">
+                    <span id="siteCapKicker" class="section-kicker">COMPANY CAPABILITY</span>
+                    <button type="button" class="admin-section-edit-pill hidden" data-open-site-tab="keunggulan">&#9998; Edit Keunggulan</button>
+                </div>
+                <h2 id="siteCapTitle">Dirancang untuk skala UMKM hingga korporasi.</h2>
+                <p id="siteCapSubtitle">Menggabungkan SDM berpengalaman dan armada mesin cetak modern untuk menjaga ketajaman warna, ketepatan waktu, dan harga yang efisien.</p>
             </div>
 
             <div class="bento-grid">
                 <article class="bento-card bento-span-2 bento-media-card reveal">
                     <div class="bento-media-wrap">
-                        <img src="assets/images/atelier-banner.jpg" alt="Armada Mesin Cetak Digital Printing Terlengkap">
+                        <img id="siteCap1Img" src="assets/images/atelier-banner.jpg" alt="Armada Mesin Cetak Digital Printing Terlengkap">
                     </div>
                     <div class="bento-content">
-                        <span class="bento-tag">Hardware &amp; Production</span>
-                        <h3>Alat Mesin Terlengkap &amp; Terkini</h3>
-                        <p>Dari printer indoor/outdoor resolusi tinggi, mesin produksi A3+ cepat, sablon DTF presisi, hingga finishing offset &amp; reklame outdoor.</p>
+                        <span id="siteCap1Tag" class="bento-tag">Hardware &amp; Production</span>
+                        <h3 id="siteCap1Title">Alat Mesin Terlengkap &amp; Terkini</h3>
+                        <p id="siteCap1Desc">Dari printer indoor/outdoor resolusi tinggi, mesin produksi A3+ cepat, sablon DTF presisi, hingga finishing offset &amp; reklame outdoor.</p>
                     </div>
                 </article>
 
@@ -184,39 +193,40 @@
                     <div class="bento-icon icon-cyan">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     </div>
-                    <h3>Tenaga Kerja Profesional</h3>
-                    <p>Desainer dan operator berpengalaman yang siap mengerjakan berbagai spesifikasi cetak, termasuk bantuan desain bagi Anda yang belum memiliki file siap cetak.</p>
+                    <h3 id="siteCap2Title">Tenaga Kerja Profesional</h3>
+                    <p id="siteCap2Desc">Desainer dan operator berpengalaman yang siap mengerjakan berbagai spesifikasi cetak, termasuk bantuan desain bagi Anda yang belum memiliki file siap cetak.</p>
                 </article>
 
                 <article class="bento-card reveal">
                     <div class="bento-icon icon-magenta">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                     </div>
-                    <h3>Kecepatan Produksi</h3>
-                    <p>Layanan Print A3+ bisa ditunggu, sedangkan Stiker, Banner, Bendera, dan Stempel diproses cepat 1 hari jadi dengan kontrol mutu ketat.</p>
+                    <h3 id="siteCap3Title">Kecepatan Produksi</h3>
+                    <p id="siteCap3Desc">Layanan Print A3+ bisa ditunggu, sedangkan Stiker, Banner, Bendera, dan Stempel diproses cepat 1 hari jadi dengan kontrol mutu ketat.</p>
                 </article>
 
                 <article class="bento-card reveal">
                     <div class="bento-icon icon-gold">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                     </div>
-                    <h3>Harga Terjangkau &amp; Transparan</h3>
-                    <p>Daftar harga katalog terbuka sejak awal, transaksi jujur dan efisien, serta tersedia harga khusus untuk pemesanan kuantitas grosir.</p>
+                    <h3 id="siteCap4Title">Harga Terjangkau &amp; Transparan</h3>
+                    <p id="siteCap4Desc">Daftar harga katalog terbuka sejak awal, transaksi jujur dan efisien, serta tersedia harga khusus untuk pemesanan kuantitas grosir.</p>
                 </article>
 
                 <article class="bento-card bento-span-2 bento-split-card reveal">
                     <div class="bento-split-copy">
-                        <span class="bento-tag">Partisi &amp; Signage</span>
-                        <h3>Billboard, Neon Box, Plang &amp; Reklame</h3>
-                        <p>Melayani pembuatan media promosi luar ruang skala besar untuk toko, pabrik, instansi pemerintah, dan proyek komersial di Karawang &amp; sekitarnya.</p>
-                        <a href="https://wa.me/62895626621300?text=Halo%20Percetakan%20Sakinah%2C%20saya%20ingin%20konsultasi%20pembuatan%20Neon%20Box%20%2F%20Billboard%20%2F%20Reklame."
+                        <span id="siteCap5Tag" class="bento-tag">Partisi &amp; Signage</span>
+                        <h3 id="siteCap5Title">Billboard, Neon Box, Plang &amp; Reklame</h3>
+                        <p id="siteCap5Desc">Melayani pembuatan media promosi luar ruang skala besar untuk toko, pabrik, instansi pemerintah, dan proyek komersial di Karawang &amp; sekitarnya.</p>
+                        <a id="siteCap5Link"
+                           href="https://wa.me/62895626621300?text=Halo%20Percetakan%20Sakinah%2C%20saya%20ingin%20konsultasi%20pembuatan%20Neon%20Box%20%2F%20Billboard%20%2F%20Reklame."
                            target="_blank"
                            rel="noopener noreferrer"
                            class="inline-link">Konsultasi Proyek Reklame &rarr;</a>
                     </div>
                     <div class="bento-split-images">
-                        <img src="assets/images/prod-neonbox.jpg" alt="Neon Box Sakinah">
-                        <img src="assets/images/prod-billboard.jpg" alt="Billboard Outdoor Sakinah">
+                        <img id="siteCap5Img1" src="assets/images/prod-neonbox.jpg" alt="Neon Box Sakinah">
+                        <img id="siteCap5Img2" src="assets/images/prod-billboard.jpg" alt="Billboard Outdoor Sakinah">
                     </div>
                 </article>
             </div>
@@ -226,9 +236,12 @@
         <section id="katalog" class="section-block container">
             <div class="section-head section-head-split reveal">
                 <div>
-                    <span class="section-kicker">KATALOG RESMI &amp; DAFTAR HARGA</span>
-                    <h2>Semua produk unggulan, lengkap dengan gambar &amp; harga.</h2>
-                    <p>Klik salah satu kartu produk untuk melihat spesifikasi detail, menghitung estimasi biaya berdasarkan ukuran/jumlah, dan langsung pesan via WhatsApp.</p>
+                    <div class="section-kicker-row">
+                        <span id="siteCatKicker" class="section-kicker">KATALOG RESMI &amp; DAFTAR HARGA</span>
+                        <button type="button" class="admin-section-edit-pill hidden" data-open-site-tab="katalog_order">&#9998; Edit Header Katalog</button>
+                    </div>
+                    <h2 id="siteCatTitle">Semua produk unggulan, lengkap dengan gambar &amp; harga.</h2>
+                    <p id="siteCatSubtitle">Klik salah satu kartu produk untuk melihat spesifikasi detail, menghitung estimasi biaya berdasarkan ukuran/jumlah, dan langsung pesan via WhatsApp.</p>
                 </div>
                 <div class="catalog-counter-pill">
                     <span id="catalogCounterText">44 Produk &amp; Layanan</span>
@@ -259,8 +272,8 @@
             </div>
 
             <div id="catalogEmptyState" class="glass-panel empty-state hidden">
-                <h3>Produk tidak ditemukan</h3>
-                <p>Coba kata kunci lain atau pilih kategori "Semua" untuk melihat seluruh katalog Percetakan Sakinah.</p>
+                <h3 id="siteCatEmptyTitle">Produk tidak ditemukan</h3>
+                <p id="siteCatEmptyDesc">Coba kata kunci lain atau pilih kategori "Semua" untuk melihat seluruh katalog Percetakan Sakinah.</p>
                 <button type="button" id="resetCatalogFilterBtn" class="btn-pro-glass">Tampilkan Semua Katalog</button>
             </div>
         </section>
@@ -268,16 +281,19 @@
         <!-- CARA ORDER ONLINE (5 STEPS) -->
         <section id="cara-order" class="section-block container">
             <div class="section-head reveal">
-                <span class="section-kicker">WORKFLOW &amp; LAYANAN ONLINE</span>
-                <h2>Praktis, mudah, dan cepat dalam 5 langkah.</h2>
-                <p>Alur pemesanan resmi Percetakan Sakinah baik untuk datang langsung ke workshop maupun order online dari mana saja.</p>
+                <div class="section-kicker-row">
+                    <span id="siteOrderKicker" class="section-kicker">WORKFLOW &amp; LAYANAN ONLINE</span>
+                    <button type="button" class="admin-section-edit-pill hidden" data-open-site-tab="katalog_order">&#9998; Edit Cara Order</button>
+                </div>
+                <h2 id="siteOrderTitle">Praktis, mudah, dan cepat dalam 5 langkah.</h2>
+                <p id="siteOrderSubtitle">Alur pemesanan resmi Percetakan Sakinah baik untuk datang langsung ke workshop maupun order online dari mana saja.</p>
             </div>
 
-            <div class="steps-rail">
+            <div id="siteOrderStepsRail" class="steps-rail">
                 <div class="step-node reveal">
                     <span class="step-num">01</span>
                     <h3>Pesan Via WA / Email</h3>
-                    <p>Hubungi <strong>0895-6266-21300</strong> atau email ke <strong>percetakansakinah@gmail.com</strong> untuk konsultasi kebutuhan cetak.</p>
+                    <p>Hubungi 0895-6266-21300 atau email ke percetakansakinah@gmail.com untuk konsultasi kebutuhan cetak.</p>
                 </div>
                 <div class="step-node reveal">
                     <span class="step-num">02</span>
@@ -305,9 +321,12 @@
         <!-- COMPANY PROFILE, VISI MISI & LEGALITAS RESMI (TANPA UPLOAD BERKAS) -->
         <section id="legalitas" class="section-block container">
             <div class="section-head reveal">
-                <span class="section-kicker">PROFIL &amp; LEGALITAS PERUSAHAAN</span>
-                <h2>Berbadan hukum resmi, aman untuk tender &amp; korporasi.</h2>
-                <p>CV. Sakinah Asiah Cemerlang terdaftar resmi pada sistem Online Single Submission (OSS) Republik Indonesia untuk mendukung kerja sama bisnis B2B maupun instansi.</p>
+                <div class="section-kicker-row">
+                    <span id="siteLegalKicker" class="section-kicker">PROFIL &amp; LEGALITAS PERUSAHAAN</span>
+                    <button type="button" class="admin-section-edit-pill hidden" data-open-site-tab="legalitas_kontak">&#9998; Edit Legalitas &amp; Visi Misi</button>
+                </div>
+                <h2 id="siteLegalTitle">Berbadan hukum resmi, aman untuk tender &amp; korporasi.</h2>
+                <p id="siteLegalSubtitle">CV. Sakinah Asiah Cemerlang terdaftar resmi pada sistem Online Single Submission (OSS) Republik Indonesia untuk mendukung kerja sama bisnis B2B maupun instansi.</p>
             </div>
 
             <div class="legal-bento">
@@ -317,13 +336,13 @@
                         <div>
                             <span class="verified-pill">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                                Terverifikasi OSS Republik Indonesia
+                                <span id="siteLegalVerifiedText">Terverifikasi OSS Republik Indonesia</span>
                             </span>
-                            <h3>Identitas &amp; Perizinan Usaha</h3>
+                            <h3 id="siteLegalCardTitle">Identitas &amp; Perizinan Usaha</h3>
                         </div>
                     </div>
 
-                    <dl class="legal-specs">
+                    <dl id="siteLegalSpecsList" class="legal-specs">
                         <div class="spec-row">
                             <dt>Nama Perusahaan</dt>
                             <dd>CV. SAKINAH ASIAH CEMERLANG</dd>
@@ -334,11 +353,11 @@
                         </div>
                         <div class="spec-row">
                             <dt>NPWP Perusahaan</dt>
-                            <dd class="mono-val">93.100.746.2-408.000 <small>(KPP Pratama Karawang Utara)</small></dd>
+                            <dd class="mono-val">93.100.746.2-408.000 (KPP Pratama Karawang Utara)</dd>
                         </div>
                         <div class="spec-row">
                             <dt>Kode &amp; Bidang KBLI</dt>
-                            <dd><strong>18111 &middot; 18120</strong> &mdash; Industri Pencetakan Umum &amp; Jasa Penunjang Pencetakan</dd>
+                            <dd>18111 &middot; 18120 &mdash; Industri Pencetakan Umum &amp; Jasa Penunjang Pencetakan</dd>
                         </div>
                         <div class="spec-row">
                             <dt>Legalitas Aktif</dt>
@@ -358,8 +377,8 @@
                 <!-- Visi & Misi Panel -->
                 <div class="vision-column">
                     <div class="glass-panel vm-card reveal">
-                        <span class="bento-tag">Visi Perusahaan</span>
-                        <ul>
+                        <span id="siteVisionTag" class="bento-tag">Visi Perusahaan</span>
+                        <ul id="siteVisionList">
                             <li>Memberikan kualitas layanan dan hasil produk cetak terbaik bagi setiap pelanggan.</li>
                             <li>Menghadirkan solusi promosi yang tepat guna sesuai kebutuhan perusahaan maupun UMKM.</li>
                             <li>Menjaga ketepatan dan kecepatan waktu produksi yang efisien dengan hasil maksimal.</li>
@@ -368,8 +387,8 @@
                     </div>
 
                     <div class="glass-panel vm-card reveal">
-                        <span class="bento-tag">Misi Perusahaan</span>
-                        <ul>
+                        <span id="siteMissionTag" class="bento-tag">Misi Perusahaan</span>
+                        <ul id="siteMissionList">
                             <li>Menjadi perusahaan terbaik di Indonesia di bidang Percetakan, Digital Printing, Offset Printing, dan Screen Printing.</li>
                             <li>Konsisten menghadirkan layanan berkualitas tinggi dengan penjualan yang transparan.</li>
                             <li>Terus menghadirkan inovasi dan warna baru dalam dunia percetakan modern.</li>
@@ -383,34 +402,39 @@
         <section id="kontak" class="section-block container">
             <div class="cta-pro-banner reveal">
                 <div class="cta-pro-copy">
-                    <span class="section-kicker">SIAP PRODUKSI HARI INI</span>
-                    <h2>Punya kebutuhan cetak mendesak atau pengadaan perusahaan?</h2>
-                    <p>Kunjungi workshop kami di pusat niaga Karawang atau kirim spesifikasi Anda lewat WhatsApp untuk estimasi cepat.</p>
+                    <div class="section-kicker-row">
+                        <span id="siteContactKicker" class="section-kicker">SIAP PRODUKSI HARI INI</span>
+                        <button type="button" class="admin-section-edit-pill hidden" data-open-site-tab="legalitas_kontak">&#9998; Edit Kontak &amp; Footer</button>
+                    </div>
+                    <h2 id="siteContactTitle">Punya kebutuhan cetak mendesak atau pengadaan perusahaan?</h2>
+                    <p id="siteContactSubtitle">Kunjungi workshop kami di pusat niaga Karawang atau kirim spesifikasi Anda lewat WhatsApp untuk estimasi cepat.</p>
 
                     <div class="contact-chips">
                         <div class="contact-item">
-                            <span>WhatsApp / Telepon</span>
-                            <strong>0895-6266-21300</strong>
+                            <span id="siteContactWaLabel">WhatsApp / Telepon</span>
+                            <strong id="siteContactWaVal">0895-6266-21300</strong>
                         </div>
                         <div class="contact-item">
-                            <span>Email Resmi</span>
-                            <strong>percetakansakinah@gmail.com</strong>
+                            <span id="siteContactEmailLabel">Email Resmi</span>
+                            <strong id="siteContactEmailVal">percetakansakinah@gmail.com</strong>
                         </div>
                         <div class="contact-item">
-                            <span>Workshop Karawang</span>
-                            <strong>Jl. Arif Rahman Hakim No. 16 B-C (Niaga)</strong>
+                            <span id="siteContactAddrLabel">Workshop Karawang</span>
+                            <strong id="siteContactAddrVal">Jl. Arif Rahman Hakim No. 16 B-C (Niaga)</strong>
                         </div>
                     </div>
                 </div>
 
                 <div class="cta-pro-actions">
-                    <a href="https://wa.me/62895626621300?text=Halo%20Percetakan%20Sakinah%2C%20saya%20mau%20konsultasi%20cetak%20dan%20minta%20penawaran%20harga."
+                    <a id="siteContactWaBtn"
+                       href="https://wa.me/62895626621300?text=Halo%20Percetakan%20Sakinah%2C%20saya%20mau%20konsultasi%20cetak%20dan%20minta%20penawaran%20harga."
                        target="_blank"
                        rel="noopener noreferrer"
                        class="btn-pro-primary">
                         Chat WhatsApp Sekarang
                     </a>
-                    <a href="mailto:percetakansakinah@gmail.com?subject=Permintaan%20Penawaran%20Cetak%20-%20Percetakan%20Sakinah"
+                    <a id="siteContactEmailBtn"
+                       href="mailto:percetakansakinah@gmail.com?subject=Permintaan%20Penawaran%20Cetak%20-%20Percetakan%20Sakinah"
                        class="btn-pro-glass">
                         Kirim Email Penawaran
                     </a>
@@ -422,8 +446,8 @@
     <!-- MINIMAL FOOTER -->
     <footer class="pro-footer container">
         <div class="footer-brand">
-            <img src="assets/images/logo-sakinah-mark.png" alt="Logo Percetakan Sakinah">
-            <span>&copy; 2026 Percetakan Sakinah &mdash; CV. Sakinah Asiah Cemerlang. All Rights Reserved.</span>
+            <img id="siteFooterLogo" src="assets/images/logo-sakinah-mark.png" alt="Logo Percetakan Sakinah">
+            <span id="siteFooterCopyright">&copy; 2026 Percetakan Sakinah &mdash; CV. Sakinah Asiah Cemerlang. All Rights Reserved.</span>
         </div>
         <div class="footer-credit">
             <span>by <a href="https://spacelive.site" target="_blank" rel="noopener noreferrer">spacelive.site</a></span>
@@ -439,6 +463,7 @@
             Mode Admin
         </span>
         <button type="button" id="adminAddProductBtn" class="admin-bar-btn admin-bar-primary">+ Tambah Produk</button>
+        <button type="button" id="adminEditSiteBtn" class="admin-bar-btn">Edit Teks &amp; Profil</button>
         <button type="button" id="adminChangePassBtn" class="admin-bar-btn">Ubah Password</button>
         <button type="button" id="adminLogoutBtn" class="admin-bar-btn admin-bar-danger">Keluar</button>
     </div>
@@ -619,6 +644,450 @@
         </div>
     </div>
 
+    <!-- MODAL EDIT TEKS & PROFIL SITUS (ATAS SAMPAI BAWAH) -->
+    <div id="adminSiteModal" class="pro-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="adminSiteModalTitle">
+        <div class="pro-modal-card pro-modal-lg">
+            <button type="button" id="closeSiteEditorBtn" class="modal-close-btn" aria-label="Tutup editor teks situs">&times;</button>
+            <div class="modal-info-pane">
+                <div class="modal-eyebrow">KELOLA KONTEN HALAMAN</div>
+                <h2 id="adminSiteModalTitle">Edit Nama, Teks &amp; Profil Situs</h2>
+                <p class="modal-desc">Ubah semua teks mulai dari header atas, hero, keunggulan, cara order, legalitas, visi misi, kontak, hingga footer tanpa menyentuh kode.</p>
+
+                <div id="adminSiteError" class="admin-alert-error hidden"></div>
+
+                <div class="site-editor-tabs" id="siteEditorTabs" role="tablist">
+                    <button type="button" class="site-tab-btn is-active" data-site-tab="brand">1. Brand &amp; Kontak</button>
+                    <button type="button" class="site-tab-btn" data-site-tab="hero">2. Hero (Atas)</button>
+                    <button type="button" class="site-tab-btn" data-site-tab="keunggulan">3. Keunggulan</button>
+                    <button type="button" class="site-tab-btn" data-site-tab="katalog_order">4. Katalog &amp; Order</button>
+                    <button type="button" class="site-tab-btn" data-site-tab="legalitas_kontak">5. Legalitas &amp; CTA</button>
+                </div>
+
+                <form id="adminSiteForm" class="admin-form-stack">
+                    <div class="site-tab-scroll">
+                        <!-- TAB 1: BRAND, MENU & KONTAK -->
+                        <div class="site-tab-pane is-active" data-site-pane="brand">
+                            <div class="admin-image-upload-row">
+                                <img id="sitePrev_brandLogo" src="assets/images/logo-sakinah-mark.png" alt="Preview Logo">
+                                <div class="admin-upload-meta">
+                                    <label class="admin-field">
+                                        <span>Logo Brand (JPG, PNG, WebP · Maks 3MB)</span>
+                                        <input type="file" id="siteFile_brandLogo" accept="image/jpeg,image/png,image/webp">
+                                    </label>
+                                    <small>Kosongkan jika tidak ingin mengganti logo.</small>
+                                </div>
+                            </div>
+
+                            <div class="admin-form-grid">
+                                <label class="admin-field">
+                                    <span>Nama Brand / Toko</span>
+                                    <input type="text" id="siteInp_brandName" maxlength="100" required>
+                                </label>
+                                <label class="admin-field">
+                                    <span>Nama Perusahaan / Sub-judul Brand</span>
+                                    <input type="text" id="siteInp_brandTagline" maxlength="140">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Kota / Lokasi Singkat</span>
+                                    <input type="text" id="siteInp_shortCity" maxlength="80">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Nomor WhatsApp (Format 628xxx)</span>
+                                    <input type="text" id="siteInp_waNumber" maxlength="20" placeholder="62895626621300">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Teks Nomor WA Tampil</span>
+                                    <input type="text" id="siteInp_waDisplay" maxlength="40" placeholder="0895-6266-21300">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Email Resmi</span>
+                                    <input type="text" id="siteInp_emailAddress" maxlength="120">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Alamat Workshop Singkat</span>
+                                    <input type="text" id="siteInp_workshopAddress" maxlength="220">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Judul Tab Browser (&lt;title&gt;)</span>
+                                    <input type="text" id="siteInp_pageTitle" maxlength="160">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Deskripsi SEO (Meta Description)</span>
+                                    <textarea id="siteInp_metaDescription" rows="2" maxlength="400"></textarea>
+                                </label>
+                            </div>
+
+                            <div class="site-subhead">Menu Navigasi Atas &amp; Footer</div>
+                            <div class="admin-form-grid">
+                                <label class="admin-field">
+                                    <span>Menu 1 (Keunggulan)</span>
+                                    <input type="text" id="siteInp_navKeunggulan" maxlength="40">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Menu 2 (Katalog)</span>
+                                    <input type="text" id="siteInp_navKatalog" maxlength="40">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Menu 3 (Cara Order)</span>
+                                    <input type="text" id="siteInp_navCaraOrder" maxlength="40">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Menu 4 (Legalitas)</span>
+                                    <input type="text" id="siteInp_navLegalitas" maxlength="40">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Menu 5 (Kontak)</span>
+                                    <input type="text" id="siteInp_navKontak" maxlength="40">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Tombol CTA Navigasi</span>
+                                    <input type="text" id="siteInp_navCtaText" maxlength="40">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Teks Copyright Footer (Paling Bawah)</span>
+                                    <input type="text" id="siteInp_footerCopyright" maxlength="220">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: HERO (BAGIAN ATAS) -->
+                        <div class="site-tab-pane" data-site-pane="hero">
+                            <div class="admin-image-upload-row">
+                                <img id="sitePrev_heroImage" src="assets/images/hero-pro.jpg" alt="Preview Gambar Hero">
+                                <div class="admin-upload-meta">
+                                    <label class="admin-field">
+                                        <span>Foto Utama Hero (JPG, PNG, WebP · Maks 3MB)</span>
+                                        <input type="file" id="siteFile_heroImage" accept="image/jpeg,image/png,image/webp">
+                                    </label>
+                                    <small>Kosongkan jika tidak ingin mengganti foto hero.</small>
+                                </div>
+                            </div>
+
+                            <div class="admin-form-grid">
+                                <label class="admin-field admin-field-full">
+                                    <span>Label Eyebrow Atas</span>
+                                    <input type="text" id="siteInp_heroEyebrow" maxlength="140">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Judul Utama Baris 1</span>
+                                    <input type="text" id="siteInp_heroTitleLine1" maxlength="120">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Judul Utama Baris 2 (Gradasi)</span>
+                                    <input type="text" id="siteInp_heroTitleGradient" maxlength="120">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Subjudul / Deskripsi Hero</span>
+                                    <textarea id="siteInp_heroSubtitle" rows="3" maxlength="600"></textarea>
+                                </label>
+                                <label class="admin-field">
+                                    <span>Tombol Utama (Katalog)</span>
+                                    <input type="text" id="siteInp_heroCtaPrimary" maxlength="80">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Tombol Kedua (WhatsApp)</span>
+                                    <input type="text" id="siteInp_heroCtaSecondary" maxlength="80">
+                                </label>
+                            </div>
+
+                            <div class="site-subhead">3 Kartu Info di Bawah Foto Hero</div>
+                            <div class="admin-form-grid">
+                                <label class="admin-field">
+                                    <span>Chip 1 — Label</span>
+                                    <input type="text" id="siteInp_heroChip0Label" maxlength="60">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Chip 1 — Nilai</span>
+                                    <input type="text" id="siteInp_heroChip0Value" maxlength="120">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Chip 2 — Label</span>
+                                    <input type="text" id="siteInp_heroChip1Label" maxlength="60">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Chip 2 — Nilai</span>
+                                    <input type="text" id="siteInp_heroChip1Value" maxlength="120">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Chip 3 — Label</span>
+                                    <input type="text" id="siteInp_heroChip2Label" maxlength="60">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Chip 3 — Nilai</span>
+                                    <input type="text" id="siteInp_heroChip2Value" maxlength="120">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: KEUNGGULAN -->
+                        <div class="site-tab-pane" data-site-pane="keunggulan">
+                            <div class="admin-form-grid">
+                                <label class="admin-field">
+                                    <span>Label Kicker Bagian</span>
+                                    <input type="text" id="siteInp_capKicker" maxlength="80">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Judul Bagian Keunggulan</span>
+                                    <input type="text" id="siteInp_capTitle" maxlength="180">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Deskripsi Bagian Keunggulan</span>
+                                    <textarea id="siteInp_capSubtitle" rows="2" maxlength="500"></textarea>
+                                </label>
+                            </div>
+
+                            <div class="site-subhead">Kartu 1 (Banner Mesin)</div>
+                            <div class="admin-image-upload-row">
+                                <img id="sitePrev_capCard1Image" src="assets/images/atelier-banner.jpg" alt="Preview Gambar Kartu 1">
+                                <div class="admin-upload-meta">
+                                    <label class="admin-field">
+                                        <span>Foto Mesin / Produksi</span>
+                                        <input type="file" id="siteFile_capCard1Image" accept="image/jpeg,image/png,image/webp">
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="admin-form-grid">
+                                <label class="admin-field">
+                                    <span>Tag Kartu 1</span>
+                                    <input type="text" id="siteInp_capCard1Tag" maxlength="80">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Judul Kartu 1</span>
+                                    <input type="text" id="siteInp_capCard1Title" maxlength="140">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Deskripsi Kartu 1</span>
+                                    <textarea id="siteInp_capCard1Desc" rows="2" maxlength="500"></textarea>
+                                </label>
+                            </div>
+
+                            <div class="site-subhead">Kartu 2, 3 &amp; 4</div>
+                            <div class="admin-form-grid">
+                                <label class="admin-field">
+                                    <span>Judul Kartu 2</span>
+                                    <input type="text" id="siteInp_capCard2Title" maxlength="140">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Judul Kartu 3</span>
+                                    <input type="text" id="siteInp_capCard3Title" maxlength="140">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Deskripsi Kartu 2</span>
+                                    <textarea id="siteInp_capCard2Desc" rows="2" maxlength="500"></textarea>
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Deskripsi Kartu 3</span>
+                                    <textarea id="siteInp_capCard3Desc" rows="2" maxlength="500"></textarea>
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Judul Kartu 4</span>
+                                    <input type="text" id="siteInp_capCard4Title" maxlength="140">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Deskripsi Kartu 4</span>
+                                    <textarea id="siteInp_capCard4Desc" rows="2" maxlength="500"></textarea>
+                                </label>
+                            </div>
+
+                            <div class="site-subhead">Kartu 5 (Signage &amp; Reklame)</div>
+                            <div class="admin-form-grid">
+                                <label class="admin-field">
+                                    <span>Tag Kartu 5</span>
+                                    <input type="text" id="siteInp_capCard5Tag" maxlength="80">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Judul Kartu 5</span>
+                                    <input type="text" id="siteInp_capCard5Title" maxlength="140">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Deskripsi Kartu 5</span>
+                                    <textarea id="siteInp_capCard5Desc" rows="2" maxlength="500"></textarea>
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Teks Link Konsultasi</span>
+                                    <input type="text" id="siteInp_capCard5LinkText" maxlength="100">
+                                </label>
+                            </div>
+                            <div class="admin-form-grid">
+                                <div class="admin-image-upload-row">
+                                    <img id="sitePrev_capCard5Image1" src="assets/images/prod-neonbox.jpg" alt="Preview Gambar Reklame 1">
+                                    <div class="admin-upload-meta">
+                                        <label class="admin-field">
+                                            <span>Foto Reklame 1</span>
+                                            <input type="file" id="siteFile_capCard5Image1" accept="image/jpeg,image/png,image/webp">
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="admin-image-upload-row">
+                                    <img id="sitePrev_capCard5Image2" src="assets/images/prod-billboard.jpg" alt="Preview Gambar Reklame 2">
+                                    <div class="admin-upload-meta">
+                                        <label class="admin-field">
+                                            <span>Foto Reklame 2</span>
+                                            <input type="file" id="siteFile_capCard5Image2" accept="image/jpeg,image/png,image/webp">
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 4: KATALOG HEADER & CARA ORDER -->
+                        <div class="site-tab-pane" data-site-pane="katalog_order">
+                            <div class="site-subhead">Header Bagian Katalog</div>
+                            <div class="admin-form-grid">
+                                <label class="admin-field">
+                                    <span>Kicker Katalog</span>
+                                    <input type="text" id="siteInp_catKicker" maxlength="80">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Judul Katalog</span>
+                                    <input type="text" id="siteInp_catTitle" maxlength="180">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Deskripsi Katalog</span>
+                                    <textarea id="siteInp_catSubtitle" rows="2" maxlength="500"></textarea>
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Placeholder Kolom Pencarian</span>
+                                    <input type="text" id="siteInp_catSearchPlaceholder" maxlength="180">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Judul Saat Produk Kosong</span>
+                                    <input type="text" id="siteInp_catEmptyTitle" maxlength="120">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Tombol Reset Filter</span>
+                                    <input type="text" id="siteInp_catEmptyBtn" maxlength="80">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Pesan Saat Produk Kosong</span>
+                                    <input type="text" id="siteInp_catEmptyDesc" maxlength="300">
+                                </label>
+                            </div>
+
+                            <div class="site-subhead">Bagian Cara Order</div>
+                            <div class="admin-form-grid">
+                                <label class="admin-field">
+                                    <span>Kicker Cara Order</span>
+                                    <input type="text" id="siteInp_orderKicker" maxlength="80">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Judul Cara Order</span>
+                                    <input type="text" id="siteInp_orderTitle" maxlength="180">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Deskripsi Cara Order</span>
+                                    <textarea id="siteInp_orderSubtitle" rows="2" maxlength="500"></textarea>
+                                </label>
+                            </div>
+
+                            <div class="site-subhead-row">
+                                <span class="site-subhead">Langkah-langkah Cara Order</span>
+                                <button type="button" id="siteAddOrderStepBtn" class="admin-mini-add-btn">+ Tambah Langkah</button>
+                            </div>
+                            <div id="siteOrderStepsEditor" class="site-repeat-list"></div>
+                        </div>
+
+                        <!-- TAB 5: LEGALITAS, VISI MISI & KONTAK CTA -->
+                        <div class="site-tab-pane" data-site-pane="legalitas_kontak">
+                            <div class="site-subhead">Header &amp; Identitas Legalitas</div>
+                            <div class="admin-form-grid">
+                                <label class="admin-field">
+                                    <span>Kicker Legalitas</span>
+                                    <input type="text" id="siteInp_legalKicker" maxlength="80">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Judul Legalitas</span>
+                                    <input type="text" id="siteInp_legalTitle" maxlength="180">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Deskripsi Legalitas</span>
+                                    <textarea id="siteInp_legalSubtitle" rows="2" maxlength="500"></textarea>
+                                </label>
+                                <label class="admin-field">
+                                    <span>Badge Verifikasi</span>
+                                    <input type="text" id="siteInp_legalVerifiedBadge" maxlength="120">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Judul Kartu Legalitas</span>
+                                    <input type="text" id="siteInp_legalCardTitle" maxlength="140">
+                                </label>
+                            </div>
+
+                            <div class="site-subhead-row">
+                                <span class="site-subhead">Daftar Identitas &amp; Perizinan Usaha</span>
+                                <button type="button" id="siteAddLegalRowBtn" class="admin-mini-add-btn">+ Tambah Baris</button>
+                            </div>
+                            <div id="siteLegalRowsEditor" class="site-repeat-list"></div>
+
+                            <div class="site-subhead">Visi &amp; Misi Perusahaan</div>
+                            <div class="admin-form-grid">
+                                <label class="admin-field">
+                                    <span>Label Kartu Visi</span>
+                                    <input type="text" id="siteInp_visionTag" maxlength="80">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Label Kartu Misi</span>
+                                    <input type="text" id="siteInp_missionTag" maxlength="80">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Poin Visi (1 poin per baris)</span>
+                                    <textarea id="siteInp_visionItems" rows="4"></textarea>
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Poin Misi (1 poin per baris)</span>
+                                    <textarea id="siteInp_missionItems" rows="4"></textarea>
+                                </label>
+                            </div>
+
+                            <div class="site-subhead">Bagian Kontak &amp; CTA Bawah</div>
+                            <div class="admin-form-grid">
+                                <label class="admin-field">
+                                    <span>Kicker Kontak</span>
+                                    <input type="text" id="siteInp_contactKicker" maxlength="80">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Judul Kontak CTA</span>
+                                    <input type="text" id="siteInp_contactTitle" maxlength="180">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Deskripsi Kontak CTA</span>
+                                    <textarea id="siteInp_contactSubtitle" rows="2" maxlength="500"></textarea>
+                                </label>
+                                <label class="admin-field">
+                                    <span>Label Chip WhatsApp</span>
+                                    <input type="text" id="siteInp_contactWaLabel" maxlength="80">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Label Chip Email</span>
+                                    <input type="text" id="siteInp_contactEmailLabel" maxlength="80">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Label Chip Workshop</span>
+                                    <input type="text" id="siteInp_contactAddressLabel" maxlength="80">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Tombol Chat WhatsApp</span>
+                                    <input type="text" id="siteInp_contactBtnWa" maxlength="80">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Tombol Kirim Email</span>
+                                    <input type="text" id="siteInp_contactBtnEmail" maxlength="80">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-editor-actions">
+                        <div class="admin-editor-right">
+                            <button type="button" id="admSiteCancelBtn" class="btn-pro-glass">Batal</button>
+                            <button type="submit" id="admSiteSaveBtn" class="btn-pro-primary">Simpan Semua Perubahan</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL GANTI PASSWORD ADMIN -->
     <div id="adminPasswordModal" class="pro-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="adminPassTitle">
         <div class="pro-modal-card pro-modal-sm">
@@ -706,7 +1175,7 @@
         <div class="lp-sheet-header">
             <div>
                 <strong>Menu &amp; Info Lainnya</strong>
-                <small>Percetakan Sakinah &middot; Karawang</small>
+                <small id="siteSheetSubtitle">Percetakan Sakinah &middot; Karawang</small>
             </div>
             <button type="button" id="closeMobileSheetBtn" class="modal-close-btn" style="position: static;" aria-label="Tutup menu">&times;</button>
         </div>
@@ -723,7 +1192,7 @@
                 <span class="lp-sheet-icon">WA</span>
                 <div>
                     <strong>Kontak &amp; Workshop</strong>
-                    <small>Jl. Arif Rahman Hakim No. 16 B-C</small>
+                    <small id="siteSheetWaAddr">Jl. Arif Rahman Hakim No. 16 B-C</small>
                 </div>
             </a>
             <button type="button" id="sheetThemeBtn" class="lp-sheet-link">
@@ -737,12 +1206,13 @@
                 <span class="lp-sheet-icon">&#9881;</span>
                 <div>
                     <strong id="sheetAdminTitle">Admin Login</strong>
-                    <small>Kelola harga, gambar &amp; produk katalog</small>
+                    <small>Kelola katalog, teks &amp; profil halaman</small>
                 </div>
             </button>
         </div>
 
-        <a href="https://wa.me/62895626621300?text=Halo%20Percetakan%20Sakinah%2C%20saya%20ingin%20konsultasi%20dan%20order%20cetakan."
+        <a id="siteSheetWaBtn"
+           href="https://wa.me/62895626621300?text=Halo%20Percetakan%20Sakinah%2C%20saya%20ingin%20konsultasi%20dan%20order%20cetakan."
            target="_blank"
            rel="noopener noreferrer"
            class="btn-pro-primary"

@@ -31,6 +31,7 @@ session_start();
 
 const DATA_DIR = __DIR__.'/data';
 const CATALOG_FILE = DATA_DIR.'/catalog.json';
+const SITE_FILE = DATA_DIR.'/site.json';
 const AUTH_FILE = DATA_DIR.'/auth.php';
 const RATELIMIT_FILE = DATA_DIR.'/ratelimit.php';
 const UPLOAD_DIR = __DIR__.'/assets/images/uploads';
@@ -69,6 +70,30 @@ function writeCatalog(array $items): bool
     }
 
     return file_put_contents(CATALOG_FILE, $encoded, LOCK_EX) !== false;
+}
+
+function readSite(): ?array
+{
+    if (! is_file(SITE_FILE)) {
+        return null;
+    }
+    $raw = file_get_contents(SITE_FILE);
+    $decoded = is_string($raw) ? json_decode($raw, true) : null;
+
+    return is_array($decoded) ? $decoded : null;
+}
+
+function writeSite(array $site): bool
+{
+    if (! is_dir(DATA_DIR)) {
+        mkdir(DATA_DIR, 0755, true);
+    }
+    $encoded = json_encode($site, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if ($encoded === false) {
+        return false;
+    }
+
+    return file_put_contents(SITE_FILE, $encoded, LOCK_EX) !== false;
 }
 
 function readAuth(): array
@@ -216,14 +241,14 @@ function cleanText(mixed $val, int $maxLen): string
     return $str;
 }
 
-function sanitizeImagePath(string $path): string
+function sanitizeImagePath(string $path, string $fallback = 'assets/images/hero-pro.jpg'): string
 {
     $path = str_replace('\\', '/', trim($path));
     if (str_contains($path, '..') || str_contains($path, "\0")) {
-        return 'assets/images/hero-pro.jpg';
+        return $fallback;
     }
     if (! preg_match('#^assets/images/[a-zA-Z0-9_./-]+$#', $path)) {
-        return 'assets/images/hero-pro.jpg';
+        return $fallback;
     }
 
     return $path;
@@ -232,7 +257,7 @@ function sanitizeImagePath(string $path): string
 /**
  * Validates and re-encodes an uploaded image using GD to strip any metadata or malicious payloads.
  */
-function processUploadedImage(array $file): string
+function processUploadedImage(array $file, string $prefix = 'prod_'): string
 {
     if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
         jsonOut(['ok' => false, 'message' => 'Gagal mengunggah gambar (error code '.$file['error'].').'], 422);
@@ -271,7 +296,8 @@ function processUploadedImage(array $file): string
     }
 
     $ext = $allowed[$imgType];
-    $filename = 'prod_'.bin2hex(random_bytes(8)).'.'.$ext;
+    $safePrefix = preg_match('/^[a-z0-9_]+$/', $prefix) ? $prefix : 'prod_';
+    $filename = $safePrefix.bin2hex(random_bytes(8)).'.'.$ext;
     $destPath = UPLOAD_DIR.'/'.$filename;
 
     $saved = false;
@@ -306,7 +332,7 @@ function processUploadedImage(array $file): string
     return UPLOAD_REL_PREFIX.$filename;
 }
 
-function cleanupUnusedUpload(string $oldPath, array $items): void
+function cleanupUnusedUpload(string $oldPath, array $items, ?array $site = null): void
 {
     if (! str_starts_with($oldPath, UPLOAD_REL_PREFIX)) {
         return;
@@ -316,10 +342,185 @@ function cleanupUnusedUpload(string $oldPath, array $items): void
             return;
         }
     }
+    if ($site !== null) {
+        foreach (['brandLogo', 'heroImage', 'capCard1Image', 'capCard5Image1', 'capCard5Image2'] as $imgKey) {
+            if (($site[$imgKey] ?? '') === $oldPath) {
+                return;
+            }
+        }
+    }
     $full = __DIR__.'/'.str_replace('/', DIRECTORY_SEPARATOR, $oldPath);
     if (is_file($full)) {
         @unlink($full);
     }
+}
+
+function sanitizeSitePayload(array $raw, ?array $existing): array
+{
+    $strLimits = [
+        'pageTitle' => 160,
+        'metaDescription' => 400,
+        'brandName' => 100,
+        'brandTagline' => 140,
+        'shortCity' => 80,
+        'waDisplay' => 40,
+        'emailAddress' => 120,
+        'workshopAddress' => 220,
+        'navKeunggulan' => 40,
+        'navKatalog' => 40,
+        'navCaraOrder' => 40,
+        'navLegalitas' => 40,
+        'navKontak' => 40,
+        'navCtaText' => 40,
+        'heroEyebrow' => 140,
+        'heroTitleLine1' => 120,
+        'heroTitleGradient' => 120,
+        'heroSubtitle' => 600,
+        'heroCtaPrimary' => 80,
+        'heroCtaSecondary' => 80,
+        'capKicker' => 80,
+        'capTitle' => 180,
+        'capSubtitle' => 500,
+        'capCard1Tag' => 80,
+        'capCard1Title' => 140,
+        'capCard1Desc' => 500,
+        'capCard2Title' => 140,
+        'capCard2Desc' => 500,
+        'capCard3Title' => 140,
+        'capCard3Desc' => 500,
+        'capCard4Title' => 140,
+        'capCard4Desc' => 500,
+        'capCard5Tag' => 80,
+        'capCard5Title' => 140,
+        'capCard5Desc' => 500,
+        'capCard5LinkText' => 100,
+        'catKicker' => 80,
+        'catTitle' => 180,
+        'catSubtitle' => 500,
+        'catSearchPlaceholder' => 180,
+        'catEmptyTitle' => 120,
+        'catEmptyDesc' => 300,
+        'catEmptyBtn' => 80,
+        'orderKicker' => 80,
+        'orderTitle' => 180,
+        'orderSubtitle' => 500,
+        'legalKicker' => 80,
+        'legalTitle' => 180,
+        'legalSubtitle' => 500,
+        'legalVerifiedBadge' => 120,
+        'legalCardTitle' => 140,
+        'visionTag' => 80,
+        'missionTag' => 80,
+        'contactKicker' => 80,
+        'contactTitle' => 180,
+        'contactSubtitle' => 500,
+        'contactWaLabel' => 80,
+        'contactEmailLabel' => 80,
+        'contactAddressLabel' => 80,
+        'contactBtnWa' => 80,
+        'contactBtnEmail' => 80,
+        'footerCopyright' => 220,
+    ];
+
+    $out = [];
+    foreach ($strLimits as $key => $limit) {
+        if (array_key_exists($key, $raw)) {
+            $out[$key] = cleanText($raw[$key], $limit);
+        } elseif ($existing !== null && array_key_exists($key, $existing)) {
+            $out[$key] = cleanText($existing[$key], $limit);
+        }
+    }
+
+    // Normalize WhatsApp digits (keep 62... format when possible)
+    $waDigits = preg_replace('/\D+/', '', (string) ($raw['waNumber'] ?? ($existing['waNumber'] ?? '62895626621300'))) ?? '';
+    if (str_starts_with($waDigits, '0')) {
+        $waDigits = '62'.substr($waDigits, 1);
+    }
+    if (strlen($waDigits) >= 8 && strlen($waDigits) <= 20) {
+        $out['waNumber'] = $waDigits;
+    }
+
+    $imageDefaults = [
+        'brandLogo' => 'assets/images/logo-sakinah-mark.png',
+        'heroImage' => 'assets/images/hero-pro.jpg',
+        'capCard1Image' => 'assets/images/atelier-banner.jpg',
+        'capCard5Image1' => 'assets/images/prod-neonbox.jpg',
+        'capCard5Image2' => 'assets/images/prod-billboard.jpg',
+    ];
+    foreach ($imageDefaults as $imgKey => $fallback) {
+        $candidate = (string) ($raw[$imgKey] ?? ($existing[$imgKey] ?? $fallback));
+        $out[$imgKey] = sanitizeImagePath($candidate, $fallback);
+    }
+
+    if (isset($raw['heroChips']) && is_array($raw['heroChips'])) {
+        $chips = [];
+        foreach (array_slice($raw['heroChips'], 0, 3) as $chip) {
+            if (! is_array($chip)) {
+                continue;
+            }
+            $chips[] = [
+                'label' => cleanText($chip['label'] ?? '', 60),
+                'value' => cleanText($chip['value'] ?? '', 120),
+            ];
+        }
+        $out['heroChips'] = $chips;
+    } elseif ($existing !== null && isset($existing['heroChips'])) {
+        $out['heroChips'] = $existing['heroChips'];
+    }
+
+    if (isset($raw['orderSteps']) && is_array($raw['orderSteps'])) {
+        $steps = [];
+        foreach (array_slice($raw['orderSteps'], 0, 8) as $idx => $step) {
+            if (! is_array($step)) {
+                continue;
+            }
+            $num = cleanText($step['num'] ?? sprintf('%02d', $idx + 1), 10);
+            $title = cleanText($step['title'] ?? '', 100);
+            $desc = cleanText($step['desc'] ?? '', 350);
+            if ($title === '' && $desc === '') {
+                continue;
+            }
+            $steps[] = ['num' => $num, 'title' => $title, 'desc' => $desc];
+        }
+        $out['orderSteps'] = $steps;
+    } elseif ($existing !== null && isset($existing['orderSteps'])) {
+        $out['orderSteps'] = $existing['orderSteps'];
+    }
+
+    if (isset($raw['legalRows']) && is_array($raw['legalRows'])) {
+        $rows = [];
+        foreach (array_slice($raw['legalRows'], 0, 15) as $row) {
+            if (! is_array($row)) {
+                continue;
+            }
+            $label = cleanText($row['label'] ?? '', 100);
+            $value = cleanText($row['value'] ?? '', 400);
+            if ($label === '' && $value === '') {
+                continue;
+            }
+            $rows[] = ['label' => $label, 'value' => $value];
+        }
+        $out['legalRows'] = $rows;
+    } elseif ($existing !== null && isset($existing['legalRows'])) {
+        $out['legalRows'] = $existing['legalRows'];
+    }
+
+    foreach (['visionItems', 'missionItems'] as $listKey) {
+        if (isset($raw[$listKey]) && is_array($raw[$listKey])) {
+            $cleanList = [];
+            foreach (array_slice($raw[$listKey], 0, 12) as $line) {
+                $txt = cleanText($line, 350);
+                if ($txt !== '') {
+                    $cleanList[] = $txt;
+                }
+            }
+            $out[$listKey] = $cleanList;
+        } elseif ($existing !== null && isset($existing[$listKey])) {
+            $out[$listKey] = $existing[$listKey];
+        }
+    }
+
+    return $out;
 }
 
 $action = (string) ($_GET['action'] ?? '');
@@ -334,6 +535,7 @@ if ($action === 'bootstrap' && $method === 'GET') {
     jsonOut([
         'ok' => true,
         'items' => readCatalog(),
+        'site' => readSite(),
         'authenticated' => $auth,
         'csrf_token' => $auth ? (string) $_SESSION['sakinah_csrf'] : null,
     ]);
@@ -489,7 +691,7 @@ if ($action === 'save_product' && $method === 'POST') {
     }
 
     if ($oldImage !== '' && $oldImage !== $imagePath) {
-        cleanupUnusedUpload($oldImage, $items);
+        cleanupUnusedUpload($oldImage, $items, readSite());
     }
 
     jsonOut([
@@ -532,7 +734,7 @@ if ($action === 'delete_product' && $method === 'POST') {
     }
 
     if ($removedImg !== '') {
-        cleanupUnusedUpload($removedImg, $nextItems);
+        cleanupUnusedUpload($removedImg, $nextItems, readSite());
     }
 
     jsonOut([
@@ -578,6 +780,57 @@ if ($action === 'change_password' && $method === 'POST') {
         'ok' => true,
         'message' => 'Password admin berhasil diperbarui.',
         'csrf_token' => (string) $_SESSION['sakinah_csrf'],
+    ]);
+}
+
+if ($action === 'save_site' && $method === 'POST') {
+    ensureAdminAndCsrf();
+
+    if (isset($_POST['site_json']) && is_string($_POST['site_json'])) {
+        $decoded = json_decode($_POST['site_json'], true);
+        $rawSite = is_array($decoded) ? $decoded : [];
+    } else {
+        $rawSite = getJsonBody();
+    }
+
+    if ($rawSite === []) {
+        jsonOut(['ok' => false, 'message' => 'Data konten situs tidak valid.'], 422);
+    }
+
+    $existingSite = readSite();
+    $savedSite = sanitizeSitePayload($rawSite, $existingSite);
+
+    $uploadFields = [
+        'img_brandLogo' => 'brandLogo',
+        'img_heroImage' => 'heroImage',
+        'img_capCard1Image' => 'capCard1Image',
+        'img_capCard5Image1' => 'capCard5Image1',
+        'img_capCard5Image2' => 'capCard5Image2',
+    ];
+    $oldImages = [];
+    foreach ($uploadFields as $fileField => $siteKey) {
+        $oldImages[$siteKey] = (string) ($existingSite[$siteKey] ?? '');
+        if (isset($_FILES[$fileField]) && ($_FILES[$fileField]['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+            $savedSite[$siteKey] = processUploadedImage($_FILES[$fileField], 'site_');
+        }
+    }
+
+    if (! writeSite($savedSite)) {
+        jsonOut(['ok' => false, 'message' => 'Gagal menyimpan konfigurasi situs di server.'], 500);
+    }
+
+    $catalogItems = readCatalog();
+    foreach ($uploadFields as $siteKey) {
+        $oldPath = $oldImages[$siteKey];
+        if ($oldPath !== '' && $oldPath !== ($savedSite[$siteKey] ?? '')) {
+            cleanupUnusedUpload($oldPath, $catalogItems, $savedSite);
+        }
+    }
+
+    jsonOut([
+        'ok' => true,
+        'message' => 'Semua perubahan teks & profil situs berhasil disimpan.',
+        'site' => $savedSite,
     ]);
 }
 

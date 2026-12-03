@@ -3,8 +3,111 @@
    Data synchronized strictly with KATALOG SAKINAH 2024 & Company Profile PDF
    ============================================================================ */
 
-const WA_PHONE = '62895626621300';
+let WA_PHONE = '62895626621300';
 const API_URL = 'api.php';
+
+const DEFAULT_SITE_CONTENT = {
+    pageTitle: 'Percetakan Sakinah — Katalog Harga & Company Profile Resmi | CV. Sakinah Asiah Cemerlang',
+    metaDescription: 'Percetakan Sakinah (CV. Sakinah Asiah Cemerlang) Karawang. Layanan Digital Printing, Offset, Sablon DTF, Stiker A3+, Spanduk Flexi, Buku Yasin, Kartu Nama, Nota, Stempel & Reklame.',
+    brandLogo: 'assets/images/logo-sakinah-mark.png',
+    brandName: 'Percetakan Sakinah',
+    brandTagline: 'CV. Sakinah Asiah Cemerlang',
+    shortCity: 'Karawang',
+    waNumber: '62895626621300',
+    waDisplay: '0895-6266-21300',
+    emailAddress: 'percetakansakinah@gmail.com',
+    workshopAddress: 'Jl. Arif Rahman Hakim No. 16 B-C (Niaga)',
+    navKeunggulan: 'Keunggulan',
+    navKatalog: 'Katalog Harga',
+    navCaraOrder: 'Cara Order',
+    navLegalitas: 'Legalitas',
+    navKontak: 'Kontak',
+    navCtaText: 'Order WA',
+    heroEyebrow: 'CV. SAKINAH ASIAH CEMERLANG · KARAWANG',
+    heroTitleLine1: 'Cetak Presisi.',
+    heroTitleGradient: 'Warna Tanpa Kompromi.',
+    heroSubtitle: 'Solusi terpadu Digital Printing, Offset Printing & Screen Printing untuk bisnis, instansi, dan acara Anda. Belum punya desain? Tim desainer kami siap wujudkan dengan proses cepat, rapi, dan harga transparan.',
+    heroCtaPrimary: 'Lihat Katalog & Harga Resmi',
+    heroCtaSecondary: 'WhatsApp 0895-6266-21300',
+    heroImage: 'assets/images/hero-pro.jpg',
+    heroChips: [
+        { label: 'Kecepatan Layanan', value: 'Bisa Ditunggu · 1 Hari Jadi' },
+        { label: 'Legalitas OSS Resmi', value: 'NIB 9120013041165' },
+        { label: 'Lokasi Workshop', value: 'Jl. A.R. Hakim 16 B-C Karawang' },
+    ],
+    capKicker: 'COMPANY CAPABILITY',
+    capTitle: 'Dirancang untuk skala UMKM hingga korporasi.',
+    capSubtitle: 'Menggabungkan SDM berpengalaman dan armada mesin cetak modern untuk menjaga ketajaman warna, ketepatan waktu, dan harga yang efisien.',
+    capCard1Image: 'assets/images/atelier-banner.jpg',
+    capCard1Tag: 'Hardware & Production',
+    capCard1Title: 'Alat Mesin Terlengkap & Terkini',
+    capCard1Desc: 'Dari printer indoor/outdoor resolusi tinggi, mesin produksi A3+ cepat, sablon DTF presisi, hingga finishing offset & reklame outdoor.',
+    capCard2Title: 'Tenaga Kerja Profesional',
+    capCard2Desc: 'Desainer dan operator berpengalaman yang siap mengerjakan berbagai spesifikasi cetak, termasuk bantuan desain bagi Anda yang belum memiliki file siap cetak.',
+    capCard3Title: 'Kecepatan Produksi',
+    capCard3Desc: 'Layanan Print A3+ bisa ditunggu, sedangkan Stiker, Banner, Bendera, dan Stempel diproses cepat 1 hari jadi dengan kontrol mutu ketat.',
+    capCard4Title: 'Harga Terjangkau & Transparan',
+    capCard4Desc: 'Daftar harga katalog terbuka sejak awal, transaksi jujur dan efisien, serta tersedia harga khusus untuk pemesanan kuantitas grosir.',
+    capCard5Tag: 'Partisi & Signage',
+    capCard5Title: 'Billboard, Neon Box, Plang & Reklame',
+    capCard5Desc: 'Melayani pembuatan media promosi luar ruang skala besar untuk toko, pabrik, instansi pemerintah, dan proyek komersial di Karawang & sekitarnya.',
+    capCard5LinkText: 'Konsultasi Proyek Reklame →',
+    capCard5Image1: 'assets/images/prod-neonbox.jpg',
+    capCard5Image2: 'assets/images/prod-billboard.jpg',
+    catKicker: 'KATALOG RESMI & DAFTAR HARGA',
+    catTitle: 'Semua produk unggulan, lengkap dengan gambar & harga.',
+    catSubtitle: 'Klik salah satu kartu produk untuk melihat spesifikasi detail, menghitung estimasi biaya berdasarkan ukuran/jumlah, dan langsung pesan via WhatsApp.',
+    catSearchPlaceholder: 'Cari produk (cth: Flexi, Stiker A3+, Yasin, Kaos DTF, Nota, Stempel, Neon Box)...',
+    catEmptyTitle: 'Produk tidak ditemukan',
+    catEmptyDesc: 'Coba kata kunci lain atau pilih kategori "Semua" untuk melihat seluruh katalog Percetakan Sakinah.',
+    catEmptyBtn: 'Tampilkan Semua Katalog',
+    orderKicker: 'WORKFLOW & LAYANAN ONLINE',
+    orderTitle: 'Praktis, mudah, dan cepat dalam 5 langkah.',
+    orderSubtitle: 'Alur pemesanan resmi Percetakan Sakinah baik untuk datang langsung ke workshop maupun order online dari mana saja.',
+    orderSteps: [
+        { num: '01', title: 'Pesan Via WA / Email', desc: 'Hubungi 0895-6266-21300 atau email ke percetakansakinah@gmail.com untuk konsultasi kebutuhan cetak.' },
+        { num: '02', title: 'Kirim File / Contoh Design', desc: 'Kirimkan file siap cetak atau referensi desain, ukuran, bahan, serta jumlah pesanan yang diinginkan.' },
+        { num: '03', title: 'Pengerjaan & Konfirmasi Design', desc: 'Tim kami menyiapkan pratinjau/layout desain untuk Anda ACC sebelum naik ke mesin produksi.' },
+        { num: '04', title: 'DP / Pembayaran Transfer', desc: 'Lakukan konfirmasi pembayaran DP atau pelunasan secara transparan melalui transfer maupun tunai di kasir.' },
+        { num: '05', title: 'Proses Cetak Dikerjakan', desc: 'Pesanan langsung diproduksi di mesin berkecepatan tinggi, melewati finishing presisi, dan siap diambil/dikirim.' },
+    ],
+    legalKicker: 'PROFIL & LEGALITAS PERUSAHAAN',
+    legalTitle: 'Berbadan hukum resmi, aman untuk tender & korporasi.',
+    legalSubtitle: 'CV. Sakinah Asiah Cemerlang terdaftar resmi pada sistem Online Single Submission (OSS) Republik Indonesia untuk mendukung kerja sama bisnis B2B maupun instansi.',
+    legalVerifiedBadge: 'Terverifikasi OSS Republik Indonesia',
+    legalCardTitle: 'Identitas & Perizinan Usaha',
+    legalRows: [
+        { label: 'Nama Perusahaan', value: 'CV. SAKINAH ASIAH CEMERLANG' },
+        { label: 'Nomor Induk Berusaha (NIB)', value: '9120013041165' },
+        { label: 'NPWP Perusahaan', value: '93.100.746.2-408.000 (KPP Pratama Karawang Utara)' },
+        { label: 'Kode & Bidang KBLI', value: '18111 · 18120 — Industri Pencetakan Umum & Jasa Penunjang Pencetakan' },
+        { label: 'Legalitas Aktif', value: 'NIB, Surat Izin Usaha Perdagangan (SIUP) & Izin Usaha Industri (Berlaku Efektif — Ditetapkan 16 Oktober 2019)' },
+        { label: 'Status Penanaman Modal', value: 'PMDN (Penanaman Modal Dalam Negeri)' },
+        { label: 'Alamat Domisili Usaha', value: 'Jl. Arif Rahman Hakim Niaga No. 16 B-C, RT 002 / RW 017, Kel. Nagasari, Kec. Karawang Barat, Kab. Karawang, Jawa Barat' },
+    ],
+    visionTag: 'Visi Perusahaan',
+    visionItems: [
+        'Memberikan kualitas layanan dan hasil produk cetak terbaik bagi setiap pelanggan.',
+        'Menghadirkan solusi promosi yang tepat guna sesuai kebutuhan perusahaan maupun UMKM.',
+        'Menjaga ketepatan dan kecepatan waktu produksi yang efisien dengan hasil maksimal.',
+        'Membangun hubungan kerja sama jangka panjang yang jujur antara konsumen dan mitra bisnis.',
+    ],
+    missionTag: 'Misi Perusahaan',
+    missionItems: [
+        'Menjadi perusahaan terbaik di Indonesia di bidang Percetakan, Digital Printing, Offset Printing, dan Screen Printing.',
+        'Konsisten menghadirkan layanan berkualitas tinggi dengan penjualan yang transparan.',
+        'Terus menghadirkan inovasi dan warna baru dalam dunia percetakan modern.',
+    ],
+    contactKicker: 'SIAP PRODUKSI HARI INI',
+    contactTitle: 'Punya kebutuhan cetak mendesak atau pengadaan perusahaan?',
+    contactSubtitle: 'Kunjungi workshop kami di pusat niaga Karawang atau kirim spesifikasi Anda lewat WhatsApp untuk estimasi cepat.',
+    contactWaLabel: 'WhatsApp / Telepon',
+    contactEmailLabel: 'Email Resmi',
+    contactAddressLabel: 'Workshop Karawang',
+    contactBtnWa: 'Chat WhatsApp Sekarang',
+    contactBtnEmail: 'Kirim Email Penawaran',
+    footerCopyright: '© 2026 Percetakan Sakinah — CV. Sakinah Asiah Cemerlang. All Rights Reserved.',
+};
 
 let CATALOG_ITEMS = [
     // === PRINT A3+ ===
@@ -602,6 +705,209 @@ let activeModalProduct = null;
 let adminAuthenticated = false;
 let adminCsrfToken = null;
 let admImageObjectUrl = null;
+let SITE_CONTENT = JSON.parse(JSON.stringify(DEFAULT_SITE_CONTENT));
+const siteObjectUrls = {};
+
+function mergeSiteContent(custom) {
+    const base = JSON.parse(JSON.stringify(DEFAULT_SITE_CONTENT));
+    if (!custom || typeof custom !== 'object') return base;
+    Object.keys(base).forEach((key) => {
+        if (custom[key] === undefined || custom[key] === null) return;
+        if (Array.isArray(base[key])) {
+            if (Array.isArray(custom[key])) {
+                base[key] = custom[key];
+            }
+        } else {
+            const val = String(custom[key]);
+            if (val !== '') {
+                base[key] = val;
+            }
+        }
+    });
+    return base;
+}
+
+function setNodeText(id, val) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+}
+
+function setNodeSrc(id, val) {
+    const el = document.getElementById(id);
+    if (el && val) el.src = val;
+}
+
+function buildWaHref(text) {
+    return `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`;
+}
+
+function applySiteContent(rawSite) {
+    const s = mergeSiteContent(rawSite);
+    SITE_CONTENT = s;
+    WA_PHONE = (s.waNumber || '62895626621300').replace(/\D+/g, '') || '62895626621300';
+
+    document.title = s.pageTitle;
+    const metaDesc = document.getElementById('metaDescTag');
+    if (metaDesc) metaDesc.setAttribute('content', s.metaDescription);
+    const favicon = document.getElementById('siteFavicon');
+    if (favicon) favicon.setAttribute('href', s.brandLogo);
+
+    setNodeSrc('siteHeaderLogo', s.brandLogo);
+    setNodeSrc('siteFooterLogo', s.brandLogo);
+    setNodeText('siteBrandName', s.brandName);
+    setNodeText('siteBrandTagline', s.brandTagline);
+
+    setNodeText('navLinkKeunggulan', s.navKeunggulan);
+    setNodeText('navLinkKatalog', s.navKatalog);
+    setNodeText('navLinkCaraOrder', s.navCaraOrder);
+    setNodeText('navLinkLegalitas', s.navLegalitas);
+    setNodeText('navLinkKontak', s.navKontak);
+    setNodeText('mobLinkKeunggulan', s.navKeunggulan);
+    setNodeText('mobLinkKatalog', s.navKatalog);
+    setNodeText('mobLinkCaraOrder', s.navCaraOrder);
+    setNodeText('mobLinkLegalitas', s.navLegalitas);
+    setNodeText('mobLinkKontak', s.navKontak);
+    setNodeText('siteNavCtaText', s.navCtaText);
+
+    const waGeneralHref = buildWaHref(`Halo ${s.brandName}, saya ingin konsultasi dan order cetakan.`);
+    const navCtaBtn = document.getElementById('siteNavCtaBtn');
+    if (navCtaBtn) navCtaBtn.href = waGeneralHref;
+
+    // Hero
+    setNodeText('siteHeroEyebrow', s.heroEyebrow);
+    setNodeText('siteHeroTitle1', s.heroTitleLine1);
+    setNodeText('siteHeroTitleGrad', s.heroTitleGradient);
+    setNodeText('siteHeroSubtitle', s.heroSubtitle);
+    setNodeText('siteHeroCta1', s.heroCtaPrimary);
+    setNodeText('siteHeroCta2Text', s.heroCtaSecondary);
+    setNodeSrc('siteHeroImg', s.heroImage);
+    const heroCta2Btn = document.getElementById('siteHeroCta2Btn');
+    if (heroCta2Btn) heroCta2Btn.href = buildWaHref(`Halo ${s.brandName}, saya ingin tanya penawaran cetak.`);
+
+    const chipsEl = document.getElementById('siteHeroTelemetryGrid');
+    if (chipsEl && Array.isArray(s.heroChips)) {
+        chipsEl.innerHTML = s.heroChips.map(chip => `
+            <div class="telemetry-chip">
+                <span class="chip-label">${escapeHtml(chip.label)}</span>
+                <strong class="chip-value">${escapeHtml(chip.value)}</strong>
+            </div>
+        `).join('');
+    }
+
+    // Keunggulan
+    setNodeText('siteCapKicker', s.capKicker);
+    setNodeText('siteCapTitle', s.capTitle);
+    setNodeText('siteCapSubtitle', s.capSubtitle);
+    setNodeSrc('siteCap1Img', s.capCard1Image);
+    setNodeText('siteCap1Tag', s.capCard1Tag);
+    setNodeText('siteCap1Title', s.capCard1Title);
+    setNodeText('siteCap1Desc', s.capCard1Desc);
+    setNodeText('siteCap2Title', s.capCard2Title);
+    setNodeText('siteCap2Desc', s.capCard2Desc);
+    setNodeText('siteCap3Title', s.capCard3Title);
+    setNodeText('siteCap3Desc', s.capCard3Desc);
+    setNodeText('siteCap4Title', s.capCard4Title);
+    setNodeText('siteCap4Desc', s.capCard4Desc);
+    setNodeText('siteCap5Tag', s.capCard5Tag);
+    setNodeText('siteCap5Title', s.capCard5Title);
+    setNodeText('siteCap5Desc', s.capCard5Desc);
+    setNodeSrc('siteCap5Img1', s.capCard5Image1);
+    setNodeSrc('siteCap5Img2', s.capCard5Image2);
+    const cap5Link = document.getElementById('siteCap5Link');
+    if (cap5Link) {
+        cap5Link.textContent = s.capCard5LinkText;
+        cap5Link.href = buildWaHref(`Halo ${s.brandName}, saya ingin konsultasi pembuatan ${s.capCard5Title}.`);
+    }
+
+    // Katalog Header & Empty State
+    setNodeText('siteCatKicker', s.catKicker);
+    setNodeText('siteCatTitle', s.catTitle);
+    setNodeText('siteCatSubtitle', s.catSubtitle);
+    const searchInp = document.getElementById('catalogSearchInput');
+    if (searchInp) searchInp.placeholder = s.catSearchPlaceholder;
+    setNodeText('siteCatEmptyTitle', s.catEmptyTitle);
+    setNodeText('siteCatEmptyDesc', s.catEmptyDesc);
+    setNodeText('resetCatalogFilterBtn', s.catEmptyBtn);
+
+    // Cara Order
+    setNodeText('siteOrderKicker', s.orderKicker);
+    setNodeText('siteOrderTitle', s.orderTitle);
+    setNodeText('siteOrderSubtitle', s.orderSubtitle);
+    const stepsEl = document.getElementById('siteOrderStepsRail');
+    if (stepsEl && Array.isArray(s.orderSteps)) {
+        stepsEl.innerHTML = s.orderSteps.map(step => `
+            <div class="step-node reveal is-visible">
+                <span class="step-num">${escapeHtml(step.num)}</span>
+                <h3>${escapeHtml(step.title)}</h3>
+                <p>${escapeHtml(step.desc)}</p>
+            </div>
+        `).join('');
+    }
+
+    // Legalitas & Visi Misi
+    setNodeText('siteLegalKicker', s.legalKicker);
+    setNodeText('siteLegalTitle', s.legalTitle);
+    setNodeText('siteLegalSubtitle', s.legalSubtitle);
+    setNodeText('siteLegalVerifiedText', s.legalVerifiedBadge);
+    setNodeText('siteLegalCardTitle', s.legalCardTitle);
+
+    const legalList = document.getElementById('siteLegalSpecsList');
+    if (legalList && Array.isArray(s.legalRows)) {
+        legalList.innerHTML = s.legalRows.map(row => `
+            <div class="spec-row">
+                <dt>${escapeHtml(row.label)}</dt>
+                <dd>${escapeHtml(row.value)}</dd>
+            </div>
+        `).join('');
+    }
+
+    setNodeText('siteVisionTag', s.visionTag);
+    const visionList = document.getElementById('siteVisionList');
+    if (visionList && Array.isArray(s.visionItems)) {
+        visionList.innerHTML = s.visionItems.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+    }
+
+    setNodeText('siteMissionTag', s.missionTag);
+    const missionList = document.getElementById('siteMissionList');
+    if (missionList && Array.isArray(s.missionItems)) {
+        missionList.innerHTML = s.missionItems.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+    }
+
+    // Kontak & Footer & Mobile Sheet
+    setNodeText('siteContactKicker', s.contactKicker);
+    setNodeText('siteContactTitle', s.contactTitle);
+    setNodeText('siteContactSubtitle', s.contactSubtitle);
+    setNodeText('siteContactWaLabel', s.contactWaLabel);
+    setNodeText('siteContactWaVal', s.waDisplay);
+    setNodeText('siteContactEmailLabel', s.contactEmailLabel);
+    setNodeText('siteContactEmailVal', s.emailAddress);
+    setNodeText('siteContactAddrLabel', s.contactAddressLabel);
+    setNodeText('siteContactAddrVal', s.workshopAddress);
+
+    const contactWaBtn = document.getElementById('siteContactWaBtn');
+    if (contactWaBtn) {
+        contactWaBtn.textContent = s.contactBtnWa;
+        contactWaBtn.href = buildWaHref(`Halo ${s.brandName}, saya mau konsultasi cetak dan minta penawaran harga.`);
+    }
+    const contactEmailBtn = document.getElementById('siteContactEmailBtn');
+    if (contactEmailBtn) {
+        contactEmailBtn.textContent = s.contactBtnEmail;
+        contactEmailBtn.href = `mailto:${s.emailAddress}?subject=${encodeURIComponent(`Permintaan Penawaran Cetak - ${s.brandName}`)}`;
+    }
+
+    setNodeText('siteFooterCopyright', s.footerCopyright);
+    setNodeText('siteSheetSubtitle', `${s.brandName} · ${s.shortCity}`);
+    setNodeText('siteSheetWaAddr', s.workshopAddress);
+    const sheetWaBtn = document.getElementById('siteSheetWaBtn');
+    if (sheetWaBtn) {
+        sheetWaBtn.textContent = `Chat WhatsApp ${s.waDisplay}`;
+        sheetWaBtn.href = waGeneralHref;
+    }
+
+    if (activeModalProduct) {
+        recalcModalEstimate();
+    }
+}
 
 function formatRupiah(amount) {
     if (amount === null || amount === undefined) return 'Konsultasi Harga';
@@ -825,7 +1131,7 @@ function recalcModalEstimate() {
     const estEl = document.getElementById('calcEstimateTotal');
     const waBtn = document.getElementById('modalWaOrderBtn');
 
-    let waMessage = `Halo Percetakan Sakinah, saya ingin memesan:\n*${item.name}*`;
+    let waMessage = `Halo ${SITE_CONTENT.brandName}, saya ingin memesan:\n*${item.name}*`;
 
     if (item.mode === 'm2' && item.price !== null) {
         const w = Math.max(0.1, parseFloat(document.getElementById('calcWidthM').value) || 1);
@@ -874,6 +1180,9 @@ function syncAdminUi() {
     if (modalEditBtn) {
         modalEditBtn.classList.toggle('hidden', !adminAuthenticated);
     }
+    document.querySelectorAll('.admin-section-edit-pill').forEach(btn => {
+        btn.classList.toggle('hidden', !adminAuthenticated);
+    });
     renderCategoryPills();
     renderCatalogGrid();
 }
@@ -889,6 +1198,9 @@ async function bootstrapCatalogAndSession() {
         const data = await res.json();
         if (Array.isArray(data.items) && data.items.length > 0) {
             CATALOG_ITEMS = data.items;
+        }
+        if (data.site && typeof data.site === 'object') {
+            applySiteContent(data.site);
         }
         adminAuthenticated = Boolean(data.authenticated);
         adminCsrfToken = data.csrf_token || null;
@@ -936,7 +1248,12 @@ async function submitAdminLogin(e) {
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({ password: pass }),
         });
-        const data = await res.json().catch(() => ({}));
+        const data = await res.json().catch(() => null);
+        if (!data || typeof data !== 'object') {
+            err.textContent = `Server PHP tidak aktif di alamat ini (HTTP ${res.status}). Buka lewat Laragon atau server PHP, bukan Live Server.`;
+            err.classList.remove('hidden');
+            return;
+        }
         if (!res.ok || !data.ok) {
             err.textContent = data.message || 'Gagal masuk ke mode admin.';
             err.classList.remove('hidden');
@@ -1161,6 +1478,227 @@ function closeAdminPasswordModal() {
     document.body.style.overflow = '';
 }
 
+const SITE_SIMPLE_KEYS = [
+    'brandName', 'brandTagline', 'shortCity', 'waNumber', 'waDisplay', 'emailAddress',
+    'workshopAddress', 'pageTitle', 'metaDescription',
+    'navKeunggulan', 'navKatalog', 'navCaraOrder', 'navLegalitas', 'navKontak', 'navCtaText',
+    'footerCopyright',
+    'heroEyebrow', 'heroTitleLine1', 'heroTitleGradient', 'heroSubtitle', 'heroCtaPrimary', 'heroCtaSecondary',
+    'capKicker', 'capTitle', 'capSubtitle',
+    'capCard1Tag', 'capCard1Title', 'capCard1Desc',
+    'capCard2Title', 'capCard2Desc', 'capCard3Title', 'capCard3Desc', 'capCard4Title', 'capCard4Desc',
+    'capCard5Tag', 'capCard5Title', 'capCard5Desc', 'capCard5LinkText',
+    'catKicker', 'catTitle', 'catSubtitle', 'catSearchPlaceholder', 'catEmptyTitle', 'catEmptyDesc', 'catEmptyBtn',
+    'orderKicker', 'orderTitle', 'orderSubtitle',
+    'legalKicker', 'legalTitle', 'legalSubtitle', 'legalVerifiedBadge', 'legalCardTitle',
+    'visionTag', 'missionTag',
+    'contactKicker', 'contactTitle', 'contactSubtitle',
+    'contactWaLabel', 'contactEmailLabel', 'contactAddressLabel', 'contactBtnWa', 'contactBtnEmail',
+];
+
+const SITE_IMAGE_KEYS = ['brandLogo', 'heroImage', 'capCard1Image', 'capCard5Image1', 'capCard5Image2'];
+
+function switchSiteEditorTab(tabName) {
+    document.querySelectorAll('#siteEditorTabs [data-site-tab]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-site-tab') === tabName);
+    });
+    document.querySelectorAll('#adminSiteForm [data-site-pane]').forEach(pane => {
+        pane.classList.toggle('is-active', pane.getAttribute('data-site-pane') === tabName);
+    });
+    const scrollBox = document.querySelector('#adminSiteForm .site-tab-scroll');
+    if (scrollBox) scrollBox.scrollTop = 0;
+}
+
+function appendOrderStepRow(step = { num: '', title: '', desc: '' }) {
+    const host = document.getElementById('siteOrderStepsEditor');
+    if (!host) return;
+    const row = document.createElement('div');
+    row.className = 'site-repeat-row is-step';
+    row.innerHTML = `
+        <label class="admin-field">
+            <span>No</span>
+            <input type="text" data-step-field="num" maxlength="10" value="${escapeHtml(step.num)}">
+        </label>
+        <label class="admin-field">
+            <span>Judul Langkah</span>
+            <input type="text" data-step-field="title" maxlength="100" value="${escapeHtml(step.title)}">
+        </label>
+        <label class="admin-field">
+            <span>Keterangan</span>
+            <input type="text" data-step-field="desc" maxlength="350" value="${escapeHtml(step.desc)}">
+        </label>
+        <button type="button" class="site-repeat-remove" aria-label="Hapus langkah">&times;</button>
+    `;
+    row.querySelector('.site-repeat-remove')?.addEventListener('click', () => row.remove());
+    host.appendChild(row);
+}
+
+function appendLegalRow(item = { label: '', value: '' }) {
+    const host = document.getElementById('siteLegalRowsEditor');
+    if (!host) return;
+    const row = document.createElement('div');
+    row.className = 'site-repeat-row is-legal';
+    row.innerHTML = `
+        <label class="admin-field">
+            <span>Label Identitas</span>
+            <input type="text" data-legal-field="label" maxlength="100" value="${escapeHtml(item.label)}">
+        </label>
+        <label class="admin-field">
+            <span>Isi / Nilai</span>
+            <input type="text" data-legal-field="value" maxlength="400" value="${escapeHtml(item.value)}">
+        </label>
+        <button type="button" class="site-repeat-remove" aria-label="Hapus baris">&times;</button>
+    `;
+    row.querySelector('.site-repeat-remove')?.addEventListener('click', () => row.remove());
+    host.appendChild(row);
+}
+
+function openAdminSiteModal(initialTab = 'brand') {
+    if (!adminAuthenticated) {
+        openAdminLoginModal();
+        return;
+    }
+
+    const s = SITE_CONTENT;
+    document.getElementById('adminSiteError')?.classList.add('hidden');
+
+    SITE_SIMPLE_KEYS.forEach(key => {
+        const el = document.getElementById(`siteInp_${key}`);
+        if (el) el.value = s[key] ?? '';
+    });
+
+    SITE_IMAGE_KEYS.forEach(key => {
+        const prev = document.getElementById(`sitePrev_${key}`);
+        const fileInp = document.getElementById(`siteFile_${key}`);
+        if (prev) prev.src = s[key] || '';
+        if (fileInp) fileInp.value = '';
+    });
+
+    for (let i = 0; i < 3; i++) {
+        const chip = (s.heroChips && s.heroChips[i]) || { label: '', value: '' };
+        const lbl = document.getElementById(`siteInp_heroChip${i}Label`);
+        const val = document.getElementById(`siteInp_heroChip${i}Value`);
+        if (lbl) lbl.value = chip.label || '';
+        if (val) val.value = chip.value || '';
+    }
+
+    const stepsHost = document.getElementById('siteOrderStepsEditor');
+    if (stepsHost) {
+        stepsHost.innerHTML = '';
+        (s.orderSteps || []).forEach(st => appendOrderStepRow(st));
+    }
+
+    const legalHost = document.getElementById('siteLegalRowsEditor');
+    if (legalHost) {
+        legalHost.innerHTML = '';
+        (s.legalRows || []).forEach(lr => appendLegalRow(lr));
+    }
+
+    const visionInp = document.getElementById('siteInp_visionItems');
+    if (visionInp) visionInp.value = (s.visionItems || []).join('\n');
+    const missionInp = document.getElementById('siteInp_missionItems');
+    if (missionInp) missionInp.value = (s.missionItems || []).join('\n');
+
+    switchSiteEditorTab(initialTab);
+    document.getElementById('adminSiteModal')?.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeAdminSiteModal() {
+    document.getElementById('adminSiteModal')?.classList.add('hidden');
+    document.body.style.overflow = '';
+    Object.keys(siteObjectUrls).forEach(k => {
+        if (siteObjectUrls[k]) {
+            URL.revokeObjectURL(siteObjectUrls[k]);
+            delete siteObjectUrls[k];
+        }
+    });
+}
+
+async function submitAdminSite(e) {
+    e.preventDefault();
+    const err = document.getElementById('adminSiteError');
+    const btn = document.getElementById('admSiteSaveBtn');
+    err?.classList.add('hidden');
+
+    const payload = {};
+    SITE_SIMPLE_KEYS.forEach(key => {
+        const el = document.getElementById(`siteInp_${key}`);
+        if (el) payload[key] = el.value.trim();
+    });
+    SITE_IMAGE_KEYS.forEach(key => {
+        payload[key] = SITE_CONTENT[key];
+    });
+
+    payload.heroChips = [0, 1, 2].map(i => ({
+        label: document.getElementById(`siteInp_heroChip${i}Label`)?.value.trim() || '',
+        value: document.getElementById(`siteInp_heroChip${i}Value`)?.value.trim() || '',
+    }));
+
+    payload.orderSteps = Array.from(document.querySelectorAll('#siteOrderStepsEditor .site-repeat-row')).map(row => ({
+        num: row.querySelector('[data-step-field="num"]')?.value.trim() || '',
+        title: row.querySelector('[data-step-field="title"]')?.value.trim() || '',
+        desc: row.querySelector('[data-step-field="desc"]')?.value.trim() || '',
+    })).filter(st => st.title !== '' || st.desc !== '');
+
+    payload.legalRows = Array.from(document.querySelectorAll('#siteLegalRowsEditor .site-repeat-row')).map(row => ({
+        label: row.querySelector('[data-legal-field="label"]')?.value.trim() || '',
+        value: row.querySelector('[data-legal-field="value"]')?.value.trim() || '',
+    })).filter(lr => lr.label !== '' || lr.value !== '');
+
+    payload.visionItems = (document.getElementById('siteInp_visionItems')?.value || '')
+        .split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    payload.missionItems = (document.getElementById('siteInp_missionItems')?.value || '')
+        .split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+
+    const fd = new FormData();
+    fd.append('csrf_token', adminCsrfToken || '');
+    fd.append('site_json', JSON.stringify(payload));
+    SITE_IMAGE_KEYS.forEach(key => {
+        const fileInp = document.getElementById(`siteFile_${key}`);
+        if (fileInp?.files && fileInp.files[0]) {
+            fd.append(`img_${key}`, fileInp.files[0]);
+        }
+    });
+
+    btn.disabled = true;
+    btn.textContent = 'Menyimpan...';
+
+    try {
+        const res = await fetch(`${API_URL}?action=save_site`, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': adminCsrfToken || '',
+            },
+            body: fd,
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+            if (res.status === 401) {
+                adminAuthenticated = false;
+                syncAdminUi();
+            }
+            err.textContent = data.message || 'Gagal menyimpan teks situs.';
+            err.classList.remove('hidden');
+            return;
+        }
+
+        if (data.site && typeof data.site === 'object') {
+            applySiteContent(data.site);
+        }
+        closeAdminSiteModal();
+        showLpToast(data.message || 'Teks & profil situs diperbarui.');
+    } catch (_) {
+        err.textContent = 'Gangguan koneksi saat menyimpan teks situs.';
+        err.classList.remove('hidden');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Semua Perubahan';
+    }
+}
+
 async function submitAdminPassword(e) {
     e.preventDefault();
     const err = document.getElementById('adminPassError');
@@ -1264,15 +1802,46 @@ document.addEventListener('DOMContentLoaded', () => {
     updateActiveMobileDockTab();
     document.getElementById('footerAdminBtn')?.addEventListener('click', openAdminLoginModal);
     document.getElementById('adminAddProductBtn')?.addEventListener('click', () => openAdminProductModal(null));
+    document.getElementById('adminEditSiteBtn')?.addEventListener('click', () => openAdminSiteModal('brand'));
     document.getElementById('adminChangePassBtn')?.addEventListener('click', openAdminPasswordModal);
     document.getElementById('adminLogoutBtn')?.addEventListener('click', adminLogout);
     document.getElementById('modalAdminEditBtn')?.addEventListener('click', () => {
         if (activeModalProduct) openAdminProductModal(activeModalProduct.id);
     });
 
+    document.querySelectorAll('[data-open-site-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            openAdminSiteModal(btn.getAttribute('data-open-site-tab') || 'brand');
+        });
+    });
+    document.querySelectorAll('#siteEditorTabs [data-site-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            switchSiteEditorTab(btn.getAttribute('data-site-tab') || 'brand');
+        });
+    });
+    document.getElementById('siteAddOrderStepBtn')?.addEventListener('click', () => {
+        const count = document.querySelectorAll('#siteOrderStepsEditor .site-repeat-row').length;
+        appendOrderStepRow({ num: String(count + 1).padStart(2, '0'), title: '', desc: '' });
+    });
+    document.getElementById('siteAddLegalRowBtn')?.addEventListener('click', () => {
+        appendLegalRow({ label: '', value: '' });
+    });
+
+    SITE_IMAGE_KEYS.forEach(key => {
+        document.getElementById(`siteFile_${key}`)?.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            if (siteObjectUrls[key]) URL.revokeObjectURL(siteObjectUrls[key]);
+            siteObjectUrls[key] = URL.createObjectURL(file);
+            const prev = document.getElementById(`sitePrev_${key}`);
+            if (prev) prev.src = siteObjectUrls[key];
+        });
+    });
+
     document.getElementById('adminLoginForm')?.addEventListener('submit', submitAdminLogin);
     document.getElementById('adminProductForm')?.addEventListener('submit', submitAdminProduct);
     document.getElementById('admDeleteBtn')?.addEventListener('click', deleteAdminProduct);
+    document.getElementById('adminSiteForm')?.addEventListener('submit', submitAdminSite);
     document.getElementById('adminPassForm')?.addEventListener('submit', submitAdminPassword);
 
     document.getElementById('admImageFile')?.addEventListener('change', (e) => {
@@ -1320,14 +1889,17 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('closeLoginModalBtn')?.addEventListener('click', closeAdminLoginModal);
     document.getElementById('closeProductEditorBtn')?.addEventListener('click', closeAdminProductModal);
     document.getElementById('admCancelBtn')?.addEventListener('click', closeAdminProductModal);
+    document.getElementById('closeSiteEditorBtn')?.addEventListener('click', closeAdminSiteModal);
+    document.getElementById('admSiteCancelBtn')?.addEventListener('click', closeAdminSiteModal);
     document.getElementById('closePassModalBtn')?.addEventListener('click', closeAdminPasswordModal);
 
-    ['productModal', 'adminLoginModal', 'adminProductModal', 'adminPasswordModal'].forEach(id => {
+    ['productModal', 'adminLoginModal', 'adminProductModal', 'adminSiteModal', 'adminPasswordModal'].forEach(id => {
         document.getElementById(id)?.addEventListener('click', (e) => {
             if (e.target === e.currentTarget) {
                 if (id === 'productModal') closeProductModal();
                 if (id === 'adminLoginModal') closeAdminLoginModal();
                 if (id === 'adminProductModal') closeAdminProductModal();
+                if (id === 'adminSiteModal') closeAdminSiteModal();
                 if (id === 'adminPasswordModal') closeAdminPasswordModal();
             }
         });
@@ -1338,6 +1910,7 @@ document.addEventListener('DOMContentLoaded', () => {
             closeProductModal();
             closeAdminLoginModal();
             closeAdminProductModal();
+            closeAdminSiteModal();
             closeAdminPasswordModal();
             toggleMobileSheet(false);
         }
