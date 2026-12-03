@@ -17,6 +17,9 @@ const DEFAULT_SITE_CONTENT = {
     waDisplay: '0895-6266-21300',
     emailAddress: 'percetakansakinah@gmail.com',
     workshopAddress: 'Jl. Arif Rahman Hakim No. 16 B-C (Niaga)',
+    mapQuery: '-6.306750510519954, 107.30134705208188',
+    mapTitle: 'Lokasi Workshop di Google Maps',
+    mapBtnLabel: 'Buka di Google Maps →',
     navKeunggulan: 'Keunggulan',
     navKatalog: 'Katalog Harga',
     navCaraOrder: 'Cara Order',
@@ -895,6 +898,22 @@ function applySiteContent(rawSite) {
         contactEmailBtn.href = `mailto:${s.emailAddress}?subject=${encodeURIComponent(`Permintaan Penawaran Cetak - ${s.brandName}`)}`;
     }
 
+    setNodeText('siteMapTitle', s.mapTitle);
+    setNodeText('siteMapSubtitle', s.workshopAddress);
+    const mapQueryEncoded = encodeURIComponent(s.mapQuery || '-6.306750510519954, 107.30134705208188');
+    const mapOpenBtn = document.getElementById('siteMapOpenBtn');
+    if (mapOpenBtn) {
+        mapOpenBtn.textContent = s.mapBtnLabel;
+        mapOpenBtn.href = `https://www.google.com/maps/search/?api=1&query=${mapQueryEncoded}`;
+    }
+    const mapIframe = document.getElementById('siteMapIframe');
+    if (mapIframe) {
+        const nextMapSrc = `https://maps.google.com/maps?q=${mapQueryEncoded}&z=17&output=embed`;
+        if (mapIframe.getAttribute('src') !== nextMapSrc) {
+            mapIframe.setAttribute('src', nextMapSrc);
+        }
+    }
+
     setNodeText('siteFooterCopyright', s.footerCopyright);
     setNodeText('siteSheetSubtitle', `${s.brandName} · ${s.shortCity}`);
     setNodeText('siteSheetWaAddr', s.workshopAddress);
@@ -1480,7 +1499,7 @@ function closeAdminPasswordModal() {
 
 const SITE_SIMPLE_KEYS = [
     'brandName', 'brandTagline', 'shortCity', 'waNumber', 'waDisplay', 'emailAddress',
-    'workshopAddress', 'pageTitle', 'metaDescription',
+    'workshopAddress', 'mapQuery', 'pageTitle', 'metaDescription',
     'navKeunggulan', 'navKatalog', 'navCaraOrder', 'navLegalitas', 'navKontak', 'navCtaText',
     'footerCopyright',
     'heroEyebrow', 'heroTitleLine1', 'heroTitleGradient', 'heroSubtitle', 'heroCtaPrimary', 'heroCtaSecondary',
@@ -1494,6 +1513,7 @@ const SITE_SIMPLE_KEYS = [
     'visionTag', 'missionTag',
     'contactKicker', 'contactTitle', 'contactSubtitle',
     'contactWaLabel', 'contactEmailLabel', 'contactAddressLabel', 'contactBtnWa', 'contactBtnEmail',
+    'mapTitle', 'mapBtnLabel',
 ];
 
 const SITE_IMAGE_KEYS = ['brandLogo', 'heroImage', 'capCard1Image', 'capCard5Image1', 'capCard5Image2'];

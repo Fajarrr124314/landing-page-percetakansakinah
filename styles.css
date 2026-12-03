@@ -1195,6 +1195,66 @@ html[data-theme="light"] .icon-moon { display: block; color: #523285; }
     flex-shrink: 0;
 }
 
+.workshop-map-card {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 26px;
+}
+
+.workshop-map-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.workshop-map-head strong {
+    display: block;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.workshop-map-head small {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.workshop-map-btn {
+    padding: 9px 16px;
+    font-size: 0.8rem;
+}
+
+.workshop-map-frame {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-subtle);
+}
+
+.workshop-map-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+@media (max-width: 640px) {
+    .workshop-map-card {
+        padding: 14px;
+    }
+    .workshop-map-frame {
+        height: 250px;
+    }
+}
+
 /* === FOOTER === */
 .pro-footer {
     margin-top: 54px;

@@ -18,7 +18,7 @@
             } catch (_) {}
         })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261203-3">
+    <link rel="stylesheet" href="styles.css?v=20261203-4">
 </head>
 <body>
     <!-- Ambient Pro Glow Layer -->
@@ -440,6 +440,30 @@
                     </a>
                 </div>
             </div>
+
+            <div class="glass-panel workshop-map-card reveal">
+                <div class="workshop-map-head">
+                    <div>
+                        <strong id="siteMapTitle">Lokasi Workshop di Google Maps</strong>
+                        <small id="siteMapSubtitle">Jl. Arif Rahman Hakim No. 16 B-C (Niaga)</small>
+                    </div>
+                    <a id="siteMapOpenBtn"
+                       href="https://www.google.com/maps/search/?api=1&amp;query=-6.306750510519954%2C%20107.30134705208188"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-pro-glass workshop-map-btn">
+                        Buka di Google Maps &rarr;
+                    </a>
+                </div>
+                <div class="workshop-map-frame">
+                    <iframe id="siteMapIframe"
+                            title="Peta Lokasi Workshop"
+                            src="https://maps.google.com/maps?q=-6.306750510519954,107.30134705208188&amp;z=17&amp;output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen></iframe>
+                </div>
+            </div>
         </section>
     </main>
 
@@ -706,6 +730,10 @@
                                 <label class="admin-field admin-field-full">
                                     <span>Alamat Workshop Singkat</span>
                                     <input type="text" id="siteInp_workshopAddress" maxlength="220">
+                                </label>
+                                <label class="admin-field admin-field-full">
+                                    <span>Koordinat / Query Google Maps</span>
+                                    <input type="text" id="siteInp_mapQuery" maxlength="220" placeholder="-6.306750510519954, 107.30134705208188">
                                 </label>
                                 <label class="admin-field admin-field-full">
                                     <span>Judul Tab Browser (&lt;title&gt;)</span>
@@ -1069,9 +1097,17 @@
                                     <span>Tombol Chat WhatsApp</span>
                                     <input type="text" id="siteInp_contactBtnWa" maxlength="80">
                                 </label>
-                                <label class="admin-field admin-field-full">
+                                <label class="admin-field">
                                     <span>Tombol Kirim Email</span>
                                     <input type="text" id="siteInp_contactBtnEmail" maxlength="80">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Judul Kartu Peta</span>
+                                    <input type="text" id="siteInp_mapTitle" maxlength="120">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Tombol Google Maps</span>
+                                    <input type="text" id="siteInp_mapBtnLabel" maxlength="80">
                                 </label>
                             </div>
                         </div>
@@ -1221,6 +1257,6 @@
         </a>
     </div>
 
-    <script src="app.js?v=20261203-3"></script>
+    <script src="app.js?v=20261203-4"></script>
 </body>
 </html>
